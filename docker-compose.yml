@@ -1,0 +1,372 @@
+name: ragops
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
+x-common-env: &common-env
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  COLLECTION_NAME: ${COLLECTION_NAME:-insurance_policies}
+  QDRANT_URLS: http://qdrant:6333
+  REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+
+services:
+  # -----------------------------------------------------------------------
+  # Vector database
+  # -----------------------------------------------------------------------
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
+    logging: *default-logging
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+      QDRANT__LOG_LEVEL: "INFO"
+    volumes:
+      - qdrant_data:/qdrant/storage
+      - qdrant_snapshots:/qdrant/snapshots
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333'"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks: [ragnet]
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks: [ragnet]
+
+  # -----------------------------------------------------------------------
+  # RAG services (stateless, independently scalable)
+  # -----------------------------------------------------------------------
+  embedding:
+    build:
+      context: .
+      dockerfile: services/embedding/Dockerfile
+    image: ragops/embedding:latest
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      <<: *common-env
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+      EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-32}
+      EMBEDDING_THREADS: ${EMBEDDING_THREADS:-1}
+      EMBEDDING_QUERY_PREFIX: "${EMBEDDING_QUERY_PREFIX:-Represent this sentence for searching relevant passages: }"
+      FASTEMBED_CACHE_PATH: /models
+    volumes:
+      - model_cache:/models
+    networks: [ragnet]
+
+  retrieval:
+    build:
+      context: .
+      dockerfile: services/retrieval/Dockerfile
+    image: ragops/retrieval:latest
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      <<: *common-env
+      QDRANT_TIMEOUT_SECONDS: ${QDRANT_TIMEOUT_SECONDS:-20}
+      POLICY_BOOST: ${POLICY_BOOST:-0.08}
+      LEXICAL_WEIGHT: ${LEXICAL_WEIGHT:-0.20}
+      RETRIEVAL_OVERSAMPLE: ${RETRIEVAL_OVERSAMPLE:-4}
+    depends_on:
+      qdrant:
+        condition: service_started
+    networks: [ragnet]
+
+  generation:
+    build:
+      context: .
+      dockerfile: services/generation/Dockerfile
+    image: ragops/generation:latest
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      <<: *common-env
+      LLM_MODE: ${LLM_MODE:-mock}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      LLM_MODEL: ${LLM_MODEL:-llama-3.3-70b-versatile}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
+      LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-3}
+      LLM_INPUT_COST_PER_1M: ${LLM_INPUT_COST_PER_1M:-0.59}
+      LLM_OUTPUT_COST_PER_1M: ${LLM_OUTPUT_COST_PER_1M:-0.79}
+      ABSTAIN_THRESHOLD: ${ABSTAIN_THRESHOLD:-0.30}
+      MOCK_MIN_COVERAGE: ${MOCK_MIN_COVERAGE:-0.55}
+    networks: [ragnet]
+
+  ingestion:
+    build:
+      context: .
+      dockerfile: services/ingestion/Dockerfile
+    image: ragops/ingestion:latest
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      <<: *common-env
+      EMBEDDING_URL: http://lb:8081/embedding
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-384}
+      POLICY_DIR: /data/policies
+      TEXT_DIR: /data/text
+      UPLOAD_DIR: /data/uploads
+      CHUNK_SIZE: ${CHUNK_SIZE:-512}
+      CHUNK_OVERLAP_PERCENT: ${CHUNK_OVERLAP_PERCENT:-10}
+      QDRANT_SHARD_NUMBER: ${QDRANT_SHARD_NUMBER:-2}
+      QDRANT_REPLICATION_FACTOR: ${QDRANT_REPLICATION_FACTOR:-1}
+      QDRANT_WRITE_CONSISTENCY_FACTOR: ${QDRANT_WRITE_CONSISTENCY_FACTOR:-1}
+      ENABLE_OCR: ${ENABLE_OCR:-false}
+      MAX_CONCURRENT_JOBS: ${MAX_CONCURRENT_JOBS:-2}
+    volumes:
+      - ./data:/data
+      - uploads:/data/uploads
+    depends_on:
+      qdrant:
+        condition: service_started
+      redis:
+        condition: service_started
+    networks: [ragnet]
+
+  gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    image: ragops/gateway:latest
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      <<: *common-env
+      EMBEDDING_URL: http://lb:8081/embedding
+      RETRIEVAL_URL: http://lb:8081/retrieval
+      GENERATION_URL: http://lb:8081/generation
+      INGESTION_URL: http://lb:8081/ingestion
+      TOP_K: ${TOP_K:-5}
+      CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-3600}
+      MAX_CONCURRENT_QUERIES: ${MAX_CONCURRENT_QUERIES:-64}
+      EMBEDDING_TIMEOUT_SECONDS: ${EMBEDDING_TIMEOUT_SECONDS:-60}
+      RETRIEVAL_TIMEOUT_SECONDS: ${RETRIEVAL_TIMEOUT_SECONDS:-30}
+      GENERATION_TIMEOUT_SECONDS: ${GENERATION_TIMEOUT_SECONDS:-120}
+    depends_on:
+      redis:
+        condition: service_started
+    networks: [ragnet]
+
+  # Public entrypoint and internal dynamic load balancer for scaled replicas.
+  lb:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    ports:
+      - "8080:80"
+      # Loopback-only access to the internal service mesh, used by local
+      # evaluation scripts; it is not reachable from other hosts.
+      - "127.0.0.1:8082:8081"
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      gateway:
+        condition: service_started
+      embedding:
+        condition: service_started
+      retrieval:
+        condition: service_started
+      generation:
+        condition: service_started
+      ingestion:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/healthz || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    networks: [ragnet]
+
+  # -----------------------------------------------------------------------
+  # Observability
+  # -----------------------------------------------------------------------
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    restart: unless-stopped
+    logging: *default-logging
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=15d"
+      - "--web.enable-lifecycle"
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    networks: [ragnet]
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    restart: unless-stopped
+    logging: *default-logging
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_METRICS_ENABLED: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/ragops.json
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      prometheus:
+        condition: service_started
+      loki:
+        condition: service_started
+    networks: [ragnet]
+
+  loki:
+    image: grafana/loki:3.2.1
+    restart: unless-stopped
+    logging: *default-logging
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./infra/loki/loki-config.yml:/etc/loki/local-config.yaml:ro
+      - loki_data:/loki
+    networks: [ragnet]
+
+  promtail:
+    image: grafana/promtail:3.2.1
+    restart: unless-stopped
+    logging: *default-logging
+    command: ["-config.file=/etc/promtail/config.yml"]
+    volumes:
+      - ./infra/promtail/promtail-config.yml:/etc/promtail/config.yml:ro
+      - //var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    depends_on:
+      loki:
+        condition: service_started
+    networks: [ragnet]
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    restart: unless-stopped
+    logging: *default-logging
+    privileged: true
+    command:
+      - "--housekeeping_interval=30s"
+      - "--docker_only=true"
+      - "--disable_metrics=advtcp,cpu_topology,sched,process,hugetlb,referenced_memory"
+    ports:
+      - "8081:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    networks: [ragnet]
+
+  # Docker Desktop does not expose per-container cgroups to cAdvisor, so this
+  # small exporter reads container CPU/memory from the Docker Engine API.
+  docker-stats:
+    build:
+      context: .
+      dockerfile: infra/docker-stats/Dockerfile
+    image: ragops/docker-stats:latest
+    restart: unless-stopped
+    logging: *default-logging
+    ports:
+      - "9101:9101"
+    environment:
+      COMPOSE_PROJECT: ragops
+      POLL_INTERVAL_SECONDS: "5"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [ragnet]
+
+  # -----------------------------------------------------------------------
+  # Optional profiles
+  # -----------------------------------------------------------------------
+  locust:
+    image: locustio/locust:2.32.5
+    profiles: ["loadtest"]
+    logging: *default-logging
+    volumes:
+      - ./loadtest:/mnt/locust
+    command:
+      - "-f"
+      - "/mnt/locust/locustfile.py"
+      - "--host"
+      - "http://gateway:8000"
+      - "--headless"
+      - "-u"
+      - "${LOCUST_USERS:-10}"
+      - "-r"
+      - "${LOCUST_SPAWN_RATE:-2}"
+      - "-t"
+      - "${LOCUST_RUN_TIME:-2m}"
+      - "--csv"
+      - "/mnt/locust/results/run"
+    ports:
+      - "8089:8089"
+    depends_on:
+      gateway:
+        condition: service_started
+    networks: [ragnet]
+
+  evaluation:
+    build:
+      context: .
+      dockerfile: services/evaluation/Dockerfile
+    image: ragops/evaluation:latest
+    profiles: ["eval"]
+    logging: *default-logging
+    environment:
+      GATEWAY_URL: http://gateway:8000
+      EMBEDDING_URL: http://lb:8081/embedding
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      LLM_MODEL: ${LLM_MODEL:-llama-3.3-70b-versatile}
+      EVAL_DATASET: /app/eval/eval_dataset.json
+      RESULTS_DIR: /app/eval/results
+    volumes:
+      - ./eval:/app/eval
+    depends_on:
+      gateway:
+        condition: service_started
+    networks: [ragnet]
+
+volumes:
+  qdrant_data:
+  qdrant_snapshots:
+  redis_data:
+  model_cache:
+  prometheus_data:
+  grafana_data:
+  loki_data:
+  uploads:
+
+networks:
+  ragnet:
+    driver: bridge

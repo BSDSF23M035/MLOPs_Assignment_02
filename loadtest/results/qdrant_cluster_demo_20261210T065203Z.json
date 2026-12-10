@@ -1,0 +1,214 @@
+{
+  "timestamp": "2026-12-10T06:51:15.144854+00:00",
+  "ports": {
+    "1": 6343,
+    "2": 6344,
+    "3": 6345
+  },
+  "cluster_before": {
+    "status": "enabled",
+    "peer_id": 1789355748364118,
+    "peers": {
+      "3069689890320750": {
+        "uri": "http://172.21.0.3:6335/"
+      },
+      "1789355748364118": {
+        "uri": "http://qdrant-demo-1:6335/"
+      },
+      "6988234921674796": {
+        "uri": "http://172.21.0.4:6335/"
+      }
+    },
+    "raft_info": {
+      "term": 1,
+      "commit": 9,
+      "pending_operations": 0,
+      "leader": 1789355748364118,
+      "role": "Leader",
+      "is_voter": true
+    },
+    "consensus_thread_status": {
+      "consensus_thread_status": "working",
+      "last_update": "2026-12-10T06:51:33.718446495Z"
+    },
+    "message_send_failures": {}
+  },
+  "peers": 3,
+  "collection": {
+    "name": "insurance_policies_cluster_demo",
+    "vectors": 12,
+    "dim": 384,
+    "shard_number": 2,
+    "replication_factor": 2
+  },
+  "counts_before": {
+    "node1": 12,
+    "node2": 12,
+    "node3": 12
+  },
+  "placement_before": {
+    "node1": {
+      "peer_id": 1789355748364118,
+      "shard_count": 2,
+      "local_shards": [
+        {
+          "shard_id": 0,
+          "state": "Active",
+          "points_count": 8
+        }
+      ],
+      "remote_shards": 3
+    },
+    "node2": {
+      "peer_id": 3069689890320750,
+      "shard_count": 2,
+      "local_shards": [
+        {
+          "shard_id": 1,
+          "state": "Active",
+          "points_count": 4
+        }
+      ],
+      "remote_shards": 3
+    },
+    "node3": {
+      "peer_id": 6988234921674796,
+      "shard_count": 2,
+      "local_shards": [
+        {
+          "shard_id": 0,
+          "state": "Active",
+          "points_count": 8
+        },
+        {
+          "shard_id": 1,
+          "state": "Active",
+          "points_count": 4
+        }
+      ],
+      "remote_shards": 2
+    }
+  },
+  "query_before": {
+    "port": 6344,
+    "results": [
+      {
+        "score": 0.597,
+        "title": "Domestic Air Travel Policy Wording",
+        "page": 1
+      },
+      {
+        "score": 0.5967,
+        "title": "International Air Travel Policy Wording",
+        "page": 1
+      },
+      {
+        "score": 0.588,
+        "title": "Domestic Air Travel Policy Wording",
+        "page": 1
+      }
+    ]
+  },
+  "counts_after_peer_stop": {
+    "node1": 12,
+    "node3": 12
+  },
+  "query_after_peer_stop": {
+    "port": 6345,
+    "results": [
+      {
+        "score": 0.597,
+        "title": "Domestic Air Travel Policy Wording",
+        "page": 1
+      },
+      {
+        "score": 0.5967,
+        "title": "International Air Travel Policy Wording",
+        "page": 1
+      },
+      {
+        "score": 0.588,
+        "title": "Domestic Air Travel Policy Wording",
+        "page": 1
+      }
+    ]
+  },
+  "cluster_after_restart": {
+    "status": "enabled",
+    "peer_id": 1789355748364118,
+    "peers": {
+      "6988234921674796": {
+        "uri": "http://172.21.0.4:6335/"
+      },
+      "1789355748364118": {
+        "uri": "http://qdrant-demo-1:6335/"
+      },
+      "3069689890320750": {
+        "uri": "http://172.21.0.3:6335/"
+      }
+    },
+    "raft_info": {
+      "term": 1,
+      "commit": 14,
+      "pending_operations": 0,
+      "leader": 1789355748364118,
+      "role": "Leader",
+      "is_voter": true
+    },
+    "consensus_thread_status": {
+      "consensus_thread_status": "working",
+      "last_update": "2026-12-10T06:51:55.109529878Z"
+    },
+    "message_send_failures": {}
+  },
+  "counts_after_restart": {
+    "node1": 12,
+    "node2": 12,
+    "node3": 12
+  },
+  "placement_after_restart": {
+    "node1": {
+      "peer_id": 1789355748364118,
+      "shard_count": 2,
+      "local_shards": [
+        {
+          "shard_id": 0,
+          "state": "Active",
+          "points_count": 8
+        }
+      ],
+      "remote_shards": 3
+    },
+    "node2": {
+      "peer_id": 3069689890320750,
+      "shard_count": 2,
+      "local_shards": [
+        {
+          "shard_id": 1,
+          "state": "Active",
+          "points_count": 4
+        }
+      ],
+      "remote_shards": 3
+    },
+    "node3": {
+      "peer_id": 6988234921674796,
+      "shard_count": 2,
+      "local_shards": [
+        {
+          "shard_id": 0,
+          "state": "Active",
+          "points_count": 8
+        },
+        {
+          "shard_id": 1,
+          "state": "Active",
+          "points_count": 4
+        }
+      ],
+      "remote_shards": 2
+    }
+  },
+  "passed": true,
+  "duration_s": 43.24
+}

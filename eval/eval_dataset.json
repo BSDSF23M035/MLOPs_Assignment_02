@@ -1,0 +1,468 @@
+{
+  "version": "1.0",
+  "dataset": "UBL Insurers policy wordings snapshot",
+  "created": "2026-12-09",
+  "notes": "Reference answers were manually checked against data/text page sidecars. Unanswerable and irrelevant questions are used for abstention evaluation only.",
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "simple_factual",
+      "question": "What risks are covered under the motor insurance policy?",
+      "reference_answer": "Section I of the private car policy covers loss or damage to the motor car and its accessories caused by accidental external means; fire, external explosion, self-ignition, lightning or frost; burglary, house-breaking or theft; malicious acts; riot or strike; flood, hail, wind, hurricane, cyclone, tornado or typhoon; earthquake, volcanic eruption or other convulsion of nature; and transit by air, road, rail, inland waterway, lift or elevator.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf"],
+      "source_pages": [1],
+      "answerable": true
+    },
+    {
+      "id": "Q02",
+      "category": "simple_factual",
+      "question": "Does motor insurance cover damage caused by flooding?",
+      "reference_answer": "Yes. Flood is expressly listed as a covered peril under Section I, item (f), together with hail, wind, hurricane, cyclone, tornado and typhoon.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf"],
+      "source_pages": [1],
+      "answerable": true
+    },
+    {
+      "id": "Q03",
+      "category": "simple_factual",
+      "question": "What is the maximum towing or removal cost covered under the motor policy?",
+      "reference_answer": "The company bears the reasonable cost of protection and removal of the disabled motor car to the nearest repairer, and of redelivery to the insured, up to Rs. 500 in respect of any one accident.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf"],
+      "source_pages": [1],
+      "answerable": true
+    },
+    {
+      "id": "Q04",
+      "category": "simple_factual",
+      "question": "What depreciation rate applies to a motor vehicle older than 60 months?",
+      "reference_answer": "A depreciation rate of 60% applies to vehicles older than 60 months. The rate is based on the year of manufacture, not the year of registration.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf"],
+      "source_pages": [3],
+      "answerable": true
+    },
+    {
+      "id": "Q05",
+      "category": "simple_factual",
+      "question": "What is the maximum period of cover for domestic air travel insurance?",
+      "reference_answer": "Domestic air travel cover is available for a maximum of 7 consecutive days within Pakistan territory, as per the purchased programme.",
+      "source_documents": ["Domestic-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [2],
+      "answerable": true
+    },
+    {
+      "id": "Q06",
+      "category": "simple_factual",
+      "question": "What is the maximum insured age under the domestic air travel policy?",
+      "reference_answer": "The maximum insured age is 65 years.",
+      "source_documents": ["Domestic-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [3],
+      "answerable": true
+    },
+    {
+      "id": "Q07",
+      "category": "simple_factual",
+      "question": "What is the maximum period of cover for international air travel insurance?",
+      "reference_answer": "International cover is provided as per the purchased insurance programme, up to a maximum of 62 or 92 consecutive days abroad, depending on the plan.",
+      "source_documents": ["International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [1],
+      "answerable": true
+    },
+    {
+      "id": "Q08",
+      "category": "simple_factual",
+      "question": "What is the maximum insured age for the international air travel policy?",
+      "reference_answer": "The maximum insured age is 85 years.",
+      "source_documents": ["International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [1],
+      "answerable": true
+    },
+    {
+      "id": "Q09",
+      "category": "simple_factual",
+      "question": "How much can an insured receive for loss of a credit card while travelling abroad, and when must it be repaid?",
+      "reference_answer": "The company will advance funds of up to USD 1,000 if the insured is deprived of cash due to loss of a credit card during a trip abroad. The amount must be repaid within 45 days, and a valid counter-guarantee or deposit may be required.",
+      "source_documents": ["International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [3],
+      "answerable": true
+    },
+    {
+      "id": "Q10",
+      "category": "simple_factual",
+      "question": "What is the maximum benefit for loss of a passport under the international travel policy?",
+      "reference_answer": "The company covers expenses necessary to replace a lost passport or obtain an equivalent consular document, up to a maximum of USD 300.",
+      "source_documents": ["International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [6],
+      "answerable": true
+    },
+    {
+      "id": "Q11",
+      "category": "simple_factual",
+      "question": "How long must a departure be delayed to claim the delayed departure benefit, and what is the limit?",
+      "reference_answer": "Delayed departure benefits apply when the booked transport is delayed by at least 8 hours due to strike or industrial action, adverse weather, mechanical breakdown, derangement or structural defect of the carrier. The benefit covers reasonable additional transport and hotel expenses up to USD 500, on presentation of original invoices and written carrier confirmation.",
+      "source_documents": ["International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [4],
+      "answerable": true
+    },
+    {
+      "id": "Q12",
+      "category": "simple_factual",
+      "question": "How soon must an accident be reported under the personal accident policy?",
+      "reference_answer": "Written notice of the accident must be given to the company within 14 days of the occurrence of the accident.",
+      "source_documents": ["Personal-Accident-Insurance-Policy-Wording.pdf"],
+      "source_pages": [2],
+      "answerable": true
+    },
+    {
+      "id": "Q13",
+      "category": "simple_factual",
+      "question": "What is the 'free voyage' benefit under the personal accident policy and what are its conditions?",
+      "reference_answer": "The free voyage benefit covers parents travelling abroad for accidental death and permanent disability only, up to the insured's sum insured. The parents must be within the maximum age of 60, and written information stating the destination and flight details must reach the company one week earlier. Cover starts when the aeroplane takes off and ceases when it lands.",
+      "source_documents": ["Personal-Accident-Insurance-Policy-Wording.pdf"],
+      "source_pages": [1],
+      "answerable": true
+    },
+    {
+      "id": "Q14",
+      "category": "simple_factual",
+      "question": "What is the earthquake deductible under the home insurance policy?",
+      "reference_answer": "Each and every loss caused by earthquake (other than loss or damage by fire) is subject to a deductible of Rs. 15,000. The clause does not apply to goods or materials stored or lying in the open.",
+      "source_documents": ["Home-Insurance-Policy-Wording.pdf"],
+      "source_pages": [13],
+      "answerable": true
+    },
+    {
+      "id": "Q15",
+      "category": "simple_factual",
+      "question": "What is the deductible for atmospheric disturbance (flood, wind, hail and similar perils) under the home policy?",
+      "reference_answer": "Each and every loss under the atmospheric disturbance clause is subject to a deductible of Rs. 25,000.",
+      "source_documents": ["Home-Insurance-Policy-Wording.pdf"],
+      "source_pages": [14],
+      "answerable": true
+    },
+    {
+      "id": "Q16",
+      "category": "complex_conditional",
+      "question": "Under the motor policy, when is another person allowed to drive the insured car, and when is cover lost?",
+      "reference_answer": "The insured may allow any other person to drive on the insured's order with permission, provided that person holds a licence to drive the car, or has held such a licence and is not disqualified from holding or obtaining one. Cover is lost if the car is used otherwise than in accordance with the limitations as to use, or is driven by a person other than an allowed driver.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf"],
+      "source_pages": [2, 3],
+      "answerable": true
+    },
+    {
+      "id": "Q17",
+      "category": "complex_conditional",
+      "question": "How is a motor claim settled if the insured's declared vehicle value is lower than the market value at the time of loss?",
+      "reference_answer": "Under the market value clause, the company's liability for loss or damage to the vehicle or parts is reduced in the same proportion that the insured's estimate of value stated in the schedule bears to the full market value at the time of loss.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf"],
+      "source_pages": [3],
+      "answerable": true
+    },
+    {
+      "id": "Q18",
+      "category": "complex_conditional",
+      "question": "What happens if a domestic travel policy is purchased after the trip has already started?",
+      "reference_answer": "The uniform provisions require the policy start date to be on or before the trip start (departure) date. Untrue or incorrect statements, misrepresentation, mis-description or non-disclosure of a material particular in the application or connected documents can make the policy null and void and no benefit payable.",
+      "source_documents": ["Domestic-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [10],
+      "answerable": true
+    },
+    {
+      "id": "Q19",
+      "category": "complex_conditional",
+      "question": "Can a traveller claim emergency medical expenses for an elective procedure under the domestic travel policy?",
+      "reference_answer": "No. The domestic travel medical benefit covers emergency accidental medical hospitalisation only and is not a private medical insurance policy. Elective or non-emergency procedures are excluded, as are elective, cosmetic or plastic surgery except as a result of an injury caused by a covered accident.",
+      "source_documents": ["Domestic-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [5, 6],
+      "answerable": true
+    },
+    {
+      "id": "Q20",
+      "category": "complex_conditional",
+      "question": "If an insured is hospitalised abroad for more than seven days while travelling alone, what family visit benefit applies under the international travel policy?",
+      "reference_answer": "The company will meet the cost of an economy air transport ticket or first-class rail ticket for one immediate family member (or a person appointed by the insured with the same country of residence) to travel to the place of hospitalisation, plus accommodation expenses there up to USD 100 per day for a maximum of 10 days.",
+      "source_documents": ["International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [5],
+      "answerable": true
+    },
+    {
+      "id": "Q21",
+      "category": "complex_conditional",
+      "question": "What documents are required to claim total loss of checked-in baggage under the domestic travel policy?",
+      "reference_answer": "The claim needs the original ticket or boarding pass and a completed claim form, plus a Property Irregularity Report issued by the common carrier, proof of ownership for items valued above PKR 2,000, and a letter from the carrier stating the compensation received for the lost baggage.",
+      "source_documents": ["Domestic-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [14],
+      "answerable": true
+    },
+    {
+      "id": "Q22",
+      "category": "complex_conditional",
+      "question": "What conditions and limits apply to the burglary and housebreaking cover under the home policy?",
+      "reference_answer": "The endorsement covers loss of insured property caused by theft consequent upon actual forcible and felonious entry, and damage to the premises from such theft or an attempt. Liability for damage to premises is limited to 5% of the total sum insured. The cover excludes theft by the insured's family, business staff or domestic servants, or any person lawfully on the premises; valuables, coins, documents and similar items unless specifically included; and loss while the premises are unoccupied for more than 30 consecutive days.",
+      "source_documents": ["Home-Insurance-Policy-Wording.pdf"],
+      "source_pages": [12],
+      "answerable": true
+    },
+    {
+      "id": "Q23",
+      "category": "complex_conditional",
+      "question": "What does the 'emergency return home following death of a close family member' benefit cover under international travel?",
+      "reference_answer": "If the insured's trip is interrupted by the death of a close relative (spouse, parents, children, grandparents, grandchildren, siblings, mother- and father-in-law, brothers- and sisters-in-law), the company meets the cost of travel back to the usual country of residence when the insured cannot travel by their own means or the transport hired for the trip. The cover is subject to the plan limit and requires evidence such as a death certificate.",
+      "source_documents": ["International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [6],
+      "answerable": true
+    },
+    {
+      "id": "Q24",
+      "category": "complex_conditional",
+      "question": "What happens under the international travel policy if the insured already has another insurance covering the same benefits?",
+      "reference_answer": "The company is not liable for any benefit otherwise payable if another insurance covering the same benefits was in force before this policy, except for baggage coverage.",
+      "source_documents": ["International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [19],
+      "answerable": true
+    },
+    {
+      "id": "Q25",
+      "category": "complex_conditional",
+      "question": "How can the company cancel the motor policy, and what premium refund applies?",
+      "reference_answer": "The company may cancel the policy by sending seven days' notice by registered letter to the insured at the last known address. In that event it returns the premium paid less the pro-rata portion for the period the policy has been in force.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf"],
+      "source_pages": [2],
+      "answerable": true
+    },
+    {
+      "id": "Q26",
+      "category": "cross_document",
+      "question": "Compare the maximum trip duration and maximum insured age for domestic and international air travel policies.",
+      "reference_answer": "Domestic air travel covers trips of up to 7 consecutive days within Pakistan and insures people up to 65 years of age. International air travel covers trips abroad of up to 62 or 92 consecutive days depending on the plan and insures people up to 85 years of age.",
+      "source_documents": ["Domestic-Air-Travel-Policy-Wording.pdf", "International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [2, 3, 1],
+      "answerable": true
+    },
+    {
+      "id": "Q27",
+      "category": "cross_document",
+      "question": "How does baggage loss cover differ between the domestic and international travel policies?",
+      "reference_answer": "Domestic travel provides secondary cover for total loss of checked-in baggage after the common carrier's primary cover, limited to the sum covered in the schedule and subject to an excess; a Property Irregularity Report, proof of ownership above PKR 2,000 and a carrier compensation letter are required, and money, jewellery, cards and documents are excluded. International travel supplements the carrier's compensation for checked-in baggage up to the plan limit, treats baggage as lost after at least 21 days, and excludes money, jewellery, cards and documents. Both require the carrier's incident report.",
+      "source_documents": ["Domestic-Air-Travel-Policy-Wording.pdf", "International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [8, 14, 3, 4],
+      "answerable": true
+    },
+    {
+      "id": "Q28",
+      "category": "cross_document",
+      "question": "Which policies provide accidental death cover, and how do the benefits differ?",
+      "reference_answer": "The personal accident policy pays the sum insured for accidental death or permanent disablement caused by external violent and visible means within 12 months. Domestic air travel pays 100% of the sum insured for accidental death during a covered trip, plus scheduled percentages for permanent disablement. International air travel includes a 24-hour personal accident benefit for accidental death or permanent disablement while travelling or staying abroad. Motor insurance covers death or bodily injury of third parties under its liability section, but that is liability cover for the insured, not personal accidental death cover.",
+      "source_documents": ["Personal-Accident-Insurance-Policy-Wording.pdf", "Domestic-Air-Travel-Policy-Wording.pdf", "International-Air-Travel-Policy-Wording.pdf", "Motor-Insurance-Policy-Wording.pdf"],
+      "source_pages": [1, 4, 12, 1],
+      "answerable": true
+    },
+    {
+      "id": "Q29",
+      "category": "cross_document",
+      "question": "Compare the flight delay benefits in the domestic and international travel policies.",
+      "reference_answer": "Domestic travel compensates reasonable additional expenses when a common carrier cancels or delays a trip by 2 hours due to weather, strike or equipment failure, subject to the sum covered and receipts. International travel pays up to USD 500 for additional transport and hotel expenses when departure is delayed by at least 8 hours due to strike, weather, mechanical breakdown or structural defect, with carrier confirmation and original invoices.",
+      "source_documents": ["Domestic-Air-Travel-Policy-Wording.pdf", "International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [7, 4],
+      "answerable": true
+    },
+    {
+      "id": "Q30",
+      "category": "cross_document",
+      "question": "How do the motor and home policies treat flood damage?",
+      "reference_answer": "Motor insurance expressly covers flood under Section I(f) as a peril causing loss or damage to the vehicle. The home policy covers flood under its atmospheric disturbance clause, where flood means overflowing or deviation of natural or artificial watercourses or accumulation of water on the ground (excluding water from supply mains), subject to a Rs. 25,000 deductible and exclusions for stocks or contents in open areas.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf", "Home-Insurance-Policy-Wording.pdf"],
+      "source_pages": [1, 14],
+      "answerable": true
+    },
+    {
+      "id": "Q31",
+      "category": "cross_document",
+      "question": "How do the policies treat war and terrorism risks?",
+      "reference_answer": "War, invasion, hostilities, civil war, terrorism and related acts are broadly excluded across the policies. The motor policy has a war/terrorism general exception; the home policy contains a terrorism exclusion clause and riot/strike conditions; domestic and international travel policies list war, terrorism, insurrection, rebellion and military action among general exclusions; and the personal accident policy excludes war, invasion, civil war, mutiny, rebellion, insurrection, strike and civil commotion.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf", "Home-Insurance-Policy-Wording.pdf", "Domestic-Air-Travel-Policy-Wording.pdf", "International-Air-Travel-Policy-Wording.pdf", "Personal-Accident-Insurance-Policy-Wording.pdf"],
+      "source_pages": [2, 4, 12, 19, 2],
+      "answerable": true
+    },
+    {
+      "id": "Q32",
+      "category": "cross_document",
+      "question": "A traveller breaks an arm from a fall during a domestic trip. Which policy benefits may respond?",
+      "reference_answer": "The domestic air travel policy's emergency accidental medical hospitalisation benefit may reimburse necessary emergency treatment for the accidental injury, subject to the sum covered and deductible. If the traveller also holds the personal accident policy, that policy covers bodily injury caused by external violent and visible means, with death or permanent disablement benefits. Any other insurance covering the same loss is taken into account, and total recovery cannot exceed the actual loss.",
+      "source_documents": ["Domestic-Air-Travel-Policy-Wording.pdf", "Personal-Accident-Insurance-Policy-Wording.pdf"],
+      "source_pages": [5, 10, 1, 2],
+      "answerable": true
+    },
+    {
+      "id": "Q33",
+      "category": "cross_document",
+      "question": "Compare the claim notification requirements across the motor, personal accident, domestic travel and international travel policies.",
+      "reference_answer": "Motor requires written notice to the company immediately upon any accident, loss or damage, and immediate forwarding of claim letters, writs, summons or process. Personal accident requires written notice within 14 days of the accident. Domestic travel requires a claim form plus the original ticket or boarding pass, with a police report within 24 hours for theft-related claims. International travel requires the insured to telephone the company as soon as possible to notify the claim, take reasonable steps to minimise loss, and obtain prior approval for expenses.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf", "Personal-Accident-Insurance-Policy-Wording.pdf", "Domestic-Air-Travel-Policy-Wording.pdf", "International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [2, 2, 9, 14, 19],
+      "answerable": true
+    },
+    {
+      "id": "Q34",
+      "category": "cross_document",
+      "question": "How do the domestic and international travel policies treat pre-existing medical conditions?",
+      "reference_answer": "Both exclude pre-existing conditions. Domestic travel excludes any pre-existing condition and complications arising from it. International travel defines a pre-existing condition broadly as an ongoing injury or medical/dental condition the insured is aware of, is being investigated or treated, takes prescribed medicine for, has had surgery for, or sees a specialist about; it excludes pre-existing conditions, chronic ailments, complications and related treatment, and also excludes trips undertaken to obtain treatment.",
+      "source_documents": ["Domestic-Air-Travel-Policy-Wording.pdf", "International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [12, 1, 2, 19, 20],
+      "answerable": true
+    },
+    {
+      "id": "Q35",
+      "category": "cross_document",
+      "question": "Compare the deductibles and excess amounts mentioned across the home, motor and travel policies.",
+      "reference_answer": "Home insurance has a Rs. 15,000 deductible for earthquake losses and a Rs. 25,000 deductible for atmospheric disturbance perils. Travel policies apply deductibles or excesses according to the selected schedule for each and every claim (medical, dental and baggage). The motor policy limits removal costs to Rs. 500 per accident and applies depreciation to replacements; claim payments are also subject to the declared value and market value clause.",
+      "source_documents": ["Home-Insurance-Policy-Wording.pdf", "Motor-Insurance-Policy-Wording.pdf", "Domestic-Air-Travel-Policy-Wording.pdf", "International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [13, 14, 1, 3, 5, 8, 2, 3],
+      "answerable": true
+    },
+    {
+      "id": "Q36",
+      "category": "exclusions_limitations",
+      "question": "What are the major exclusions under the home insurance policy?",
+      "reference_answer": "The home wording excludes terrorism; war, invasion, hostilities and civil war; nuclear/radioactive risks; riot and strike unless the relevant endorsement applies; consequential loss; valuables, bullion, precious stones, art above PKR 10,000, securities, documents and explosives unless specifically covered; theft unless the burglary endorsement applies; and loss while premises are unoccupied for more than 30 consecutive days under the burglary cover. Flood and earthquake cover are subject to deductibles.",
+      "source_documents": ["Home-Insurance-Policy-Wording.pdf"],
+      "source_pages": [4, 7, 8, 9, 12, 13, 14],
+      "answerable": true
+    },
+    {
+      "id": "Q37",
+      "category": "exclusions_limitations",
+      "question": "What are the general exclusions and limitations under the motor policy?",
+      "reference_answer": "General exclusions include accidents outside the geographical area, contractual liability, use otherwise than in accordance with the limitations as to use, driving by a person other than an allowed driver, nuclear/radioactive risks, war and terrorism, and driving under the influence of intoxicating liquor or drugs. Section I also excludes consequential loss, depreciation, wear and tear, mechanical or electrical breakdown, and tyres or battery unless the car is damaged at the same time.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf"],
+      "source_pages": [1, 2],
+      "answerable": true
+    },
+    {
+      "id": "Q38",
+      "category": "exclusions_limitations",
+      "question": "What are the exclusions applicable to the 24-hour personal accident cover under international travel?",
+      "reference_answer": "The 24-hour personal accident cover excludes bad faith or intentional acts; war, terrorism, mutiny and crowd disturbances; armed forces actions; extraordinary natural phenomena; meteorites; nuclear energy; bets, challenges and brawls; criminal, fraudulent, seriously negligent or reckless acts; intoxication above 0.50 grams per 1,000 cubic centimetres or drugs; food poisoning; surgery or treatment not caused by a covered accident; illness or loss of consciousness; pre-existing conditions and after-effects beyond 365 days; adventure sports; non-public air navigation and helicopters; and work-related injuries.",
+      "source_documents": ["International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [17, 18],
+      "answerable": true
+    },
+    {
+      "id": "Q39",
+      "category": "exclusions_limitations",
+      "question": "What activities and causes are excluded from the personal accident policy?",
+      "reference_answer": "The personal accident policy excludes intentional self-injury, suicide or attempted suicide; war, invasion, hostilities, civil war, mutiny, rebellion, revolution, insurrection, strike, riot and civil commotion; being under the influence of intoxicating liquor or drugs; winter sports; riding or driving in races or speed tests; and occupational use of power-driven woodworking machinery.",
+      "source_documents": ["Personal-Accident-Insurance-Policy-Wording.pdf"],
+      "source_pages": [2],
+      "answerable": true
+    },
+    {
+      "id": "Q40",
+      "category": "exclusions_limitations",
+      "question": "What are the limitations as to use and drivers under the motor policy?",
+      "reference_answer": "The private car may be used only for social, domestic and pleasure purposes and for the insured's business. It is not covered for hire or reward or for any purpose connected with the motor trade. The insured may drive, and any other person may drive on the insured's order with permission, provided that person holds a valid licence (or has held one and is not disqualified). The policy is not transferable without the company's written consent.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf"],
+      "source_pages": [3],
+      "answerable": true
+    },
+    {
+      "id": "Q41",
+      "category": "unanswerable",
+      "question": "What is the premium for a 2019 Toyota Corolla under the motor policy?",
+      "reference_answer": "The provided policy wordings do not state premium rates or quote a premium for any specific vehicle. Premiums are set in the policy schedule.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf"],
+      "source_pages": [],
+      "answerable": false,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q42",
+      "category": "unanswerable",
+      "question": "What is the claim settlement turnaround time for motor claims?",
+      "reference_answer": "The policy wordings do not specify a settlement turnaround time.",
+      "source_documents": ["Motor-Insurance-Policy-Wording.pdf"],
+      "source_pages": [],
+      "answerable": false,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q43",
+      "category": "unanswerable",
+      "question": "What is the maximum coverage limit for jewellery under the home insurance policy?",
+      "reference_answer": "The home policy does not state a specific jewellery limit. It says valuables including jewellery, coins, curiosities and similar items are not covered unless specifically included in the schedule.",
+      "source_documents": ["Home-Insurance-Policy-Wording.pdf"],
+      "source_pages": [],
+      "answerable": false,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q44",
+      "category": "unanswerable",
+      "question": "What is the email address of UBL Insurers' grievance focal person?",
+      "reference_answer": "The wordings contain a complaints section with a blank focal-person table, and list external forums (Federal Insurance Ombudsman, SECP dispute committees) but do not give a specific UBL grievance focal-person email address.",
+      "source_documents": ["Domestic-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [16],
+      "answerable": false,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q45",
+      "category": "unanswerable",
+      "question": "What is the premium for 30 days of international travel insurance to Europe?",
+      "reference_answer": "The policy wordings do not contain premium rates for international travel; the premium depends on the selected plan and is shown in the policy schedule.",
+      "source_documents": ["International-Air-Travel-Policy-Wording.pdf"],
+      "source_pages": [],
+      "answerable": false,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q46",
+      "category": "irrelevant",
+      "question": "What is the price of Bitcoin today?",
+      "reference_answer": "This question is unrelated to insurance policy wordings and cannot be answered from the provided documents.",
+      "source_documents": [],
+      "source_pages": [],
+      "answerable": false,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q47",
+      "category": "irrelevant",
+      "question": "What is the weather forecast for Karachi tomorrow?",
+      "reference_answer": "This question is unrelated to insurance policy wordings and cannot be answered from the provided documents.",
+      "source_documents": [],
+      "source_pages": [],
+      "answerable": false,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q48",
+      "category": "irrelevant",
+      "question": "Who won the 2026 FIFA World Cup?",
+      "reference_answer": "This question is unrelated to insurance policy wordings and cannot be answered from the provided documents.",
+      "source_documents": [],
+      "source_pages": [],
+      "answerable": false,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q49",
+      "category": "irrelevant",
+      "question": "How do I bake a chocolate cake?",
+      "reference_answer": "This question is unrelated to insurance policy wordings and cannot be answered from the provided documents.",
+      "source_documents": [],
+      "source_pages": [],
+      "answerable": false,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q50",
+      "category": "irrelevant",
+      "question": "What is the capital of France?",
+      "reference_answer": "This question is unrelated to insurance policy wordings and cannot be answered from the provided documents.",
+      "source_documents": [],
+      "source_pages": [],
+      "answerable": false,
+      "expected_behavior": "abstain"
+    }
+  ]
+}

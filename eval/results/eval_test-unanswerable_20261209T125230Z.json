@@ -1,0 +1,432 @@
+{
+  "summary": {
+    "engine": "local",
+    "questions": 5,
+    "answerable_questions": 0,
+    "unanswerable_questions": 5,
+    "abstention_accuracy": 1.0,
+    "latency": {
+      "mean_s": 0.11,
+      "p50_s": 0.111,
+      "p95_s": 0.127,
+      "p99_s": 0.127
+    },
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0
+    },
+    "per_category": {
+      "unanswerable": {
+        "count": 5,
+        "abstention_accuracy": 1.0,
+        "avg_latency_s": 0.11
+      }
+    },
+    "errors": 0
+  },
+  "results": [
+    {
+      "id": "Q41",
+      "category": "unanswerable",
+      "question": "What is the premium for a 2019 Toyota Corolla under the motor policy?",
+      "reference_answer": "The provided policy wordings do not state premium rates or quote a premium for any specific vehicle. Premiums are set in the policy schedule.",
+      "answerable": false,
+      "response": {
+        "request_id": "a3142462eaf14181",
+        "question": "What is the premium for a 2019 Toyota Corolla under the motor policy?",
+        "answer": "I cannot answer this from the available policy documents.",
+        "abstained": true,
+        "sources": [
+          {
+            "index": 1,
+            "doc_id": "3b9719692ad6295c",
+            "title": "Motor Insurance Policy Wording (Private Car)",
+            "page": 3,
+            "section": "UBLINSURERS",
+            "score": 0.6335327,
+            "cited": false,
+            "text": "UBLINSURERS LIMITED MOTOR INSURANCE(PRIVATE CAR) LIMITATIONSASTOUSE Use onlyforsocial domesticandpleasurepurposes andforinsured\u2019sbusiness.ThePolicydoesnotcoveruseforhireorrewardorfororganized anypurposeinconnectionwiththeMotorTrade DRIVER:ANYOFTHEFOLLOWING (a) THEINSUREDMAYALSODRIVEAPRIVATEMOTORCARNOTBELONGINGTOHIM/HER&NOTHIREDTOHIM/HERUNDERAHIRE PURCHASEAGREEMENT. (b) ANYOTHERPERSONWHOISDRIVINGONTHEINSURED'SORDERWITHHIS/HERPERMISSION. ProvidedthatthepersondrivingholdsalicencetodrivetheMotorCarorhasheldandisnotdisqualifiedforholdingorobtainingsuchalicence IMPORTANTNOTICE-1 THEINSUREDISNOTINDEMNIFIEDIFTHEVEHICLEISUSEDORDRIVENOTHERWISETHANINACCORDANCEWITHTHISSCHEDULE THEMOTORVEHICLESACT,1939,ISRECOVERABLEFROMTHEINSURED.SEETHECLAUSEHEADEDAVOIDANCEOFCERTAINTERMS ANDRIGHTOFRECOVERY. IMPORTANTNOTICE-II TheCompanyshallnotbeliableforanylossand/ordamageinrespectof thefollowingunlessspecificallydeclaredforinsuranceandan additionalpremiumpaid. 1. Television 2. Radio 3. TapeRecorder 4. Record Changer 5. Air Conditioner 6. Anyotheritem,whichisnotsuppliedasstandardaccessorybymanufacturers TRANSFEROFINTEREST ThisPolicyisnottransferabletoanyotherperson(s)unlesstheCompany'swrittenconsenthasbeenobtained If theMotorVehicleisdisposedoff,youmustreturntheCertificateofinsuranceatonce.FailuretodosoisapunishableoffenceundertheMotor VehiclesAct,1939 IftheCertificatehasbeenlost,immediatenoticemustbegiventotheCompanywhichwilladviseyouwhattodo MARKETVALUECLAUSE It isherebyunderstoodandagreednotwithstanding anythingtothecontrarycontainedinthispolicythatintheeventof lossordamage tothe vehicleand/oritsaccessoriesforwhichthecompanyshallbeliablenecessitatingthesupplyofapart,theliabilityofthecompanyinrespectof anysuchpartshallbelimited to:"
+          },
+          {
+            "index": 2,
+            "doc_id": "3b9719692ad6295c",
+            "title": "Motor Insurance Policy Wording (Private Car)",
+            "page": 1,
+            "section": "UBL INSURERS",
+            "score": 0.6583212,
+            "cited": false,
+            "text": "UBL INSURERS LIMITED Head Office: 126-C,JamiCommercial,StreetNo.14,Phase-Vll,DHA,Karachi,Pakistan. UAN:111-845-111FaX:(92-21)35314504 www.ublinsurers.com,uilcomplain@ublinsurers.com Private Car Policy hasapplied totheCompanyfortheinsurancehereinaftercontained andhaspaidoragreedtopaythepremiunasconsiderationforsuchinsuranceinrespectof accident loss ordamageoccurringduring thePeriodof Insurance. Now thisPolicyWitnesseth: ThatsubjecttotheTermsExceptionsandConditionscontainedhereinorendorsedorotherwiseexpressedhereon SECTION1-LOSSORDAMAGE 1. TheCompanywill indemnifytheinsured against lossof ordamagetotheMotorCarand/oritsaccessorieswhilst thereonby (a) accidentalexternalmeans (b) fire external explosionself-ignitionorlightningorfrost (C) burglary,house-breakingortheft (d) maliciousact (e) riot,strike (# flood,hail,wind,hurricane,cyclone,tomado,ortyphoon (g) earthquakevolcaniceruptionorotherconvulsionofnatureand (h) whilstintransitbyair,roadrail inlandwaterway.liftorelevator. 2. Thecompanyshallnotbeliabletomakeanypaymentinrespectof(a)consequential lossdepreciationwearandtearmechanical orelectricalbreakdowns failuresorbreakage(b)damage to tyres andbatteryunlesstheMotorCarisdamagedat thesame time,insuchcasestheliabilityof the company islimited to50 3.In theeventof theMotorCarbeingdisabledbyreasonof lossordamagecoveredunderthispolicy thecompanywillbearthereasonablecostofprotection and removaltothenearestrepairersandofredeliveryto theinsuredbutnotexceedinginallRs.5o0inrespectofanyoneaccident. (a)the estimated costof suchrepair doesnotexceedRs.500 (b) thecompanyisfurnishedforthwithwithadetailedestimateof thecostand (C) SECTIONII-LIABILITYTOTHIRDPARTIES 1.TheCompanywillindemnifytheInsured intheeventof accidentcausedbyorarisingoutof theuseof theMotorCaragainstallsumsincliding claimant'scost"
+          },
+          {
+            "index": 3,
+            "doc_id": "3b9719692ad6295c",
+            "title": "Motor Insurance Policy Wording (Private Car)",
+            "page": 1,
+            "section": "UBL INSURERS",
+            "score": 0.6194351,
+            "cited": false,
+            "text": "SECTIONII-LIABILITYTOTHIRDPARTIES 1.TheCompanywillindemnifytheInsured intheeventof accidentcausedbyorarisingoutof theuseof theMotorCaragainstallsumsincliding claimant'scost andexpenseswhichtheInsuredshallbecomelegallyliabletopayinrespectof: (a)deathoforbodilyinjuryto anypersonbutexceptsofarasisnecessary tomeet therequirementsof Section95of theMotorVehiclesAct,1939,the Companyshall notbeliablewheresuchdeathorinjury arisesoutof and inthecourseof theemploymentof suchpersonbytheInsured. (b)damage topropertyother thanpropertybelonging to the Insured orheld intrust by orin the custodyorcontrol of the Insured. 2.TheCompanywillpayallcostsand expenses incurredwith itswrittenconsent 3.In termsof andsubject tothelimitationof theindemnitywhichisgrantedbythissectiontotheInsured theCompanywill indemnify anyDriverwhoisdriving the MotorCarontheinsured'sorderorwithhispermissionprovidedthatsuchDriver: (b)shallasthoughheweretheinsuredobserve,fulfilandbesubject tothetermsexceptionsandconditionsof thisPolicyinsofarastheycanapply. 4.In termsof andsubject to thelimitationsof theindemnitywhichisgrantedby thisSection inconnectionwith theMotorCartheCompanywillindemnify the InsuredwhilstpersonallydrivingaprivateMotorCar(butnota MotorCycle)notbelonging tohim andnothired tohim undera hirepurchaseagreement. 5.In the eventof thedeathof anypersonentitled toindemnityunderthispolicytheCompanywill inrespectof theliabilityincurred bysuchpersonindemnifyhis personalrepresentativesinthetermsofandsubjecttothelimitationsof thispolicyprovidedthatsuchpersonal representativesshallasthoughtheyweretheinsured 6.The Company may atits own option(A)arrange forrepresentation at any Inquest orFatal Inquiry inrespect of any deathwhichmaybe the subject of indemnity maybethesubjectofindemnityunderthisSection. SECTIONIII-MEDICALEXPENCES"
+          },
+          {
+            "index": 4,
+            "doc_id": "3b9719692ad6295c",
+            "title": "Motor Insurance Policy Wording (Private Car)",
+            "page": 3,
+            "section": "UBLINSURERS",
+            "score": 0.64361584,
+            "cited": false,
+            "text": "vehicleand/oritsaccessoriesforwhichthecompanyshallbeliablenecessitatingthesupplyofapart,theliabilityofthecompanyinrespectof anysuchpartshallbelimited to: thepricequotedinthelatestcatalogueorpricelistissuedbytheManufacturerorhisAgentsforthecountryinwhichthevehicleisheld forrepairor (i) ifnosuchcatalogueorPricelistexiststhepricelistobtainingat,themanufacturer'sworksplusthereasonablecostoftransport compulsorilyincurred and(b)the reasonablecostoffitting suchparts. Itisfurtherdeclaredandagreedthatifintheeventofanyclaimforloss&/ordamage,theinsured\u2019sestimateofvaluestatedintheschedule heretoislessthanthefullmarketvalue(whichincludessuchcomponentsascustomsdutyandsalestax),theliabilityoftheCompanyforsuch lossordamagetothevehicleorpartsthereofwillbereducedinthesameproportionwhichtheinsured'sestimateofvaluestatedintheSchedule heretobearstothemarketvalueatthetimeofloss. Nothinginthisendorsementshallaffecttheallowancefordepreciationof thevehicleorpartsthereofasisnormallymadeonusedvehicles. Subjectotherwise totheTerms,Exceptions,ConditionsandLimitationsof thePolicy. DEPRECIATIONCLAUSE(APPLICABLEONALLREPLACEMENTS) It isaconditionof thisinsurancethat intheeventof claim,followingratesof depreciationwillbeappliedonall replacements.includingglassand plasticitems.Thechargeofdepreciationisfromyearofmanufacturingofvehicleandnottheyearofregistration. AgeofVehicle Depreciation 0-6Months 05% 7-12Months 10% 13-24Months 20% 25-36Months 30% 37-48Months 40% 49-60Months 50% Olderthan60Months 60%"
+          },
+          {
+            "index": 5,
+            "doc_id": "3b9719692ad6295c",
+            "title": "Motor Insurance Policy Wording (Private Car)",
+            "page": 2,
+            "section": "GENERALEXCEPTIONS",
+            "score": 0.6401293,
+            "cited": false,
+            "text": "of andwasconnectedwithoroccasionedbyorcontributed tobyor traceableto anyof thesaidoccurrenceofanyconsequence thereofand in. CONDITIONS ThisPolicyand theScheduleshallbereadtogetherandanyword orexpressiontowhichaspecificmeaninghasbeenattachedinanypartof this 1.Noticeshallbegiveninwriting to theCompany immediately-upon theoccurrenceofanyaccident orlossordamage and intheeventof any claimandthereaftertheInsuredshallgiveallsuchinformationandassistanceastheCompanyshallrequire.Everyletterclaimwritsummons and/orprocessshallbeforwardedtotheCompanyimmediatelyonreceiptbytheInsured.NoticeshallalsobegiveninwritingtotheCompany immediatelytheinsuredshallhaveknowledgeofanyimpendingprosecution.InquestorFatal Inquiryinrespectofanyoccurrencewhichmay giverisetoaclaimunderthisPolicy.Incaseoftheftorothercriminal actwhichmaybethesubjectofaclaimunderthisPolicytheInsuredshall 2.No admissionoffer promisepayment or indemnityshallbemadeor givenby-oronbehalf of theInsuredwithout thewrittenconsent of the Companywhichshallbeentitledif itsodesirestotakeoverandconductinthenameof theInsuredthedefenceorsettlementofanyclaimorto prosecuteinthenameoftheInsuredforitsownbenefitanyclaimforindemnityordamagesorotherwiseandshall havefulldiscretioninthe conductofanyproceedingsorinthesettlementofanyclaimandtheInsuredshallgiveallsuch informationandassistanceastheCompanymay require. 3.TheCompanymay at itsownoptionrepairreinstateorreplace theMotorCaroranypart thereof and/oritsaccessoriesormaypayincash theamountofthelossordamageandtheliabilityoftheCompanyshallnotexceedtheactualvalueofthepartsdamaged_orlostplusthe reasonablecostoffittingandshall innocaseexceed theInsured'sestimateof thevalueoftheMotorCar(includingaccessoriesthereon)as specifiedintheScheduleorthevalueof theMotorCar(includingaccessoriesthereon)atthetimeof the lossordamagewhicheveristheless."
+          }
+        ],
+        "timings": {
+          "embedding_ms": 64.5,
+          "retrieval_ms": 16.01,
+          "generation_ms": 0.58,
+          "total_ms": 105.41
+        },
+        "model": "llama-3.3-70b-versatile",
+        "cached": false,
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "error": null
+      },
+      "abstained": true
+    },
+    {
+      "id": "Q42",
+      "category": "unanswerable",
+      "question": "What is the claim settlement turnaround time for motor claims?",
+      "reference_answer": "The policy wordings do not specify a settlement turnaround time.",
+      "answerable": false,
+      "response": {
+        "request_id": "293f95b2e7214a6a",
+        "question": "What is the claim settlement turnaround time for motor claims?",
+        "answer": "I cannot answer this from the available policy documents.",
+        "abstained": true,
+        "sources": [
+          {
+            "index": 1,
+            "doc_id": "3b9719692ad6295c",
+            "title": "Motor Insurance Policy Wording (Private Car)",
+            "page": 1,
+            "section": "UBL INSURERS",
+            "score": 0.6558417,
+            "cited": false,
+            "text": "SECTIONII-LIABILITYTOTHIRDPARTIES 1.TheCompanywillindemnifytheInsured intheeventof accidentcausedbyorarisingoutof theuseof theMotorCaragainstallsumsincliding claimant'scost andexpenseswhichtheInsuredshallbecomelegallyliabletopayinrespectof: (a)deathoforbodilyinjuryto anypersonbutexceptsofarasisnecessary tomeet therequirementsof Section95of theMotorVehiclesAct,1939,the Companyshall notbeliablewheresuchdeathorinjury arisesoutof and inthecourseof theemploymentof suchpersonbytheInsured. (b)damage topropertyother thanpropertybelonging to the Insured orheld intrust by orin the custodyorcontrol of the Insured. 2.TheCompanywillpayallcostsand expenses incurredwith itswrittenconsent 3.In termsof andsubject tothelimitationof theindemnitywhichisgrantedbythissectiontotheInsured theCompanywill indemnify anyDriverwhoisdriving the MotorCarontheinsured'sorderorwithhispermissionprovidedthatsuchDriver: (b)shallasthoughheweretheinsuredobserve,fulfilandbesubject tothetermsexceptionsandconditionsof thisPolicyinsofarastheycanapply. 4.In termsof andsubject to thelimitationsof theindemnitywhichisgrantedby thisSection inconnectionwith theMotorCartheCompanywillindemnify the InsuredwhilstpersonallydrivingaprivateMotorCar(butnota MotorCycle)notbelonging tohim andnothired tohim undera hirepurchaseagreement. 5.In the eventof thedeathof anypersonentitled toindemnityunderthispolicytheCompanywill inrespectof theliabilityincurred bysuchpersonindemnifyhis personalrepresentativesinthetermsofandsubjecttothelimitationsof thispolicyprovidedthatsuchpersonal representativesshallasthoughtheyweretheinsured 6.The Company may atits own option(A)arrange forrepresentation at any Inquest orFatal Inquiry inrespect of any deathwhichmaybe the subject of indemnity maybethesubjectofindemnityunderthisSection. SECTIONIII-MEDICALEXPENCES"
+          },
+          {
+            "index": 2,
+            "doc_id": "3b9719692ad6295c",
+            "title": "Motor Insurance Policy Wording (Private Car)",
+            "page": 3,
+            "section": "UBLINSURERS",
+            "score": 0.6873029,
+            "cited": false,
+            "text": "vehicleand/oritsaccessoriesforwhichthecompanyshallbeliablenecessitatingthesupplyofapart,theliabilityofthecompanyinrespectof anysuchpartshallbelimited to: thepricequotedinthelatestcatalogueorpricelistissuedbytheManufacturerorhisAgentsforthecountryinwhichthevehicleisheld forrepairor (i) ifnosuchcatalogueorPricelistexiststhepricelistobtainingat,themanufacturer'sworksplusthereasonablecostoftransport compulsorilyincurred and(b)the reasonablecostoffitting suchparts. Itisfurtherdeclaredandagreedthatifintheeventofanyclaimforloss&/ordamage,theinsured\u2019sestimateofvaluestatedintheschedule heretoislessthanthefullmarketvalue(whichincludessuchcomponentsascustomsdutyandsalestax),theliabilityoftheCompanyforsuch lossordamagetothevehicleorpartsthereofwillbereducedinthesameproportionwhichtheinsured'sestimateofvaluestatedintheSchedule heretobearstothemarketvalueatthetimeofloss. Nothinginthisendorsementshallaffecttheallowancefordepreciationof thevehicleorpartsthereofasisnormallymadeonusedvehicles. Subjectotherwise totheTerms,Exceptions,ConditionsandLimitationsof thePolicy. DEPRECIATIONCLAUSE(APPLICABLEONALLREPLACEMENTS) It isaconditionof thisinsurancethat intheeventof claim,followingratesof depreciationwillbeappliedonall replacements.includingglassand plasticitems.Thechargeofdepreciationisfromyearofmanufacturingofvehicleandnottheyearofregistration. AgeofVehicle Depreciation 0-6Months 05% 7-12Months 10% 13-24Months 20% 25-36Months 30% 37-48Months 40% 49-60Months 50% Olderthan60Months 60%"
+          },
+          {
+            "index": 3,
+            "doc_id": "3b9719692ad6295c",
+            "title": "Motor Insurance Policy Wording (Private Car)",
+            "page": 2,
+            "section": "GENERALEXCEPTIONS",
+            "score": 0.6768464,
+            "cited": false,
+            "text": "of andwasconnectedwithoroccasionedbyorcontributed tobyor traceableto anyof thesaidoccurrenceofanyconsequence thereofand in. CONDITIONS ThisPolicyand theScheduleshallbereadtogetherandanyword orexpressiontowhichaspecificmeaninghasbeenattachedinanypartof this 1.Noticeshallbegiveninwriting to theCompany immediately-upon theoccurrenceofanyaccident orlossordamage and intheeventof any claimandthereaftertheInsuredshallgiveallsuchinformationandassistanceastheCompanyshallrequire.Everyletterclaimwritsummons and/orprocessshallbeforwardedtotheCompanyimmediatelyonreceiptbytheInsured.NoticeshallalsobegiveninwritingtotheCompany immediatelytheinsuredshallhaveknowledgeofanyimpendingprosecution.InquestorFatal Inquiryinrespectofanyoccurrencewhichmay giverisetoaclaimunderthisPolicy.Incaseoftheftorothercriminal actwhichmaybethesubjectofaclaimunderthisPolicytheInsuredshall 2.No admissionoffer promisepayment or indemnityshallbemadeor givenby-oronbehalf of theInsuredwithout thewrittenconsent of the Companywhichshallbeentitledif itsodesirestotakeoverandconductinthenameof theInsuredthedefenceorsettlementofanyclaimorto prosecuteinthenameoftheInsuredforitsownbenefitanyclaimforindemnityordamagesorotherwiseandshall havefulldiscretioninthe conductofanyproceedingsorinthesettlementofanyclaimandtheInsuredshallgiveallsuch informationandassistanceastheCompanymay require. 3.TheCompanymay at itsownoptionrepairreinstateorreplace theMotorCaroranypart thereof and/oritsaccessoriesormaypayincash theamountofthelossordamageandtheliabilityoftheCompanyshallnotexceedtheactualvalueofthepartsdamaged_orlostplusthe reasonablecostoffittingandshall innocaseexceed theInsured'sestimateof thevalueoftheMotorCar(includingaccessoriesthereon)as specifiedintheScheduleorthevalueof theMotorCar(includingaccessoriesthereon)atthetimeof the lossordamagewhicheveristheless."
+          },
+          {
+            "index": 4,
+            "doc_id": "3b9719692ad6295c",
+            "title": "Motor Insurance Policy Wording (Private Car)",
+            "page": 2,
+            "section": "GENERALEXCEPTIONS",
+            "score": 0.67365205,
+            "cited": false,
+            "text": "GENERALEXCEPTIONS TheCompanyshall notbeliableunderthisPolicyinrespectof (1)anyaccident lossdamageand/or liabilitycausedsustained orincurredoutside theGeographical Area (2)any claimarisingoutof anycontractual liability (3) anyaccidentlossdamageand/orliabilitycausedsustainedorincurredwhilstanyMotorCarinrespect oforinconnectionwithwhichInsuranceisgrantedunderthisPolicyis (a)being usedotherwise than-inaccordancewiththeLimitationsastoUseor (b)being drivenby anyperson other thana driver. therefromor anyconsequential loss. (b):anyliabilityofwhatsoevernature directlyorindirectlycausedbyorcontributedtobyor.arisingfromionisingradiationsorcontaminationbyradio-activityfromany nuclearfuelorfrom anynuclearwastefrom thecombustionofnuclearfuel.Forthepurposesofthisexceptioncombustionshall includeanyself-sustainingprocessofnuclearfission. (6)anyaccidentallossdamageand/orliabilitycausedsustainedorincurredafteranyvariationinterminationoftheInsured'sinterest intheMotorCar. Thecompanyshallnotbeliableinrespectofanyaccidentlossdamageand/orliabilitydirectlyorindirectlyproximatelyorremotely occasionedbycontributedtobyortraceabletoorarisingoutoforinconnectionwithwarinvasiontheactofforeignenemieshostilitiesor warlikeoperations(whetherbeforeorafterdeclarationofwar)civilwar,mutiny,civilcommotionassumingtheproportionsoforamountingtoa connectionwithanyorganisationwithactivitiesdirectedtowardstheoverthrowbyforceoftheGovernmentdejureordefactoortothe influencingof itby terrorismorviolenceorbyanydirectorindirectconsequencesof anyof thesaidoccurrencesandexceptunderSectionli-1(a) of thisPolicywhilst the Insured oranypersondrivingwiththegeneral knowledgeandconsentof the Insured isundertheinfluenceof intoxicating liquorordrugsandintheeventofanyclaimhereundertheinsuredshallprovethattheaccidentlossdamageand/orliabilityaroseindependently of andwasconnectedwithoroccasionedbyorcontributed tobyor traceableto anyof thesaidoccurrenceofanyconsequence thereofand in. CONDITIONS"
+          },
+          {
+            "index": 5,
+            "doc_id": "3b9719692ad6295c",
+            "title": "Motor Insurance Policy Wording (Private Car)",
+            "page": 1,
+            "section": "UBL INSURERS",
+            "score": 0.6401961,
+            "cited": false,
+            "text": "UBL INSURERS LIMITED Head Office: 126-C,JamiCommercial,StreetNo.14,Phase-Vll,DHA,Karachi,Pakistan. UAN:111-845-111FaX:(92-21)35314504 www.ublinsurers.com,uilcomplain@ublinsurers.com Private Car Policy hasapplied totheCompanyfortheinsurancehereinaftercontained andhaspaidoragreedtopaythepremiunasconsiderationforsuchinsuranceinrespectof accident loss ordamageoccurringduring thePeriodof Insurance. Now thisPolicyWitnesseth: ThatsubjecttotheTermsExceptionsandConditionscontainedhereinorendorsedorotherwiseexpressedhereon SECTION1-LOSSORDAMAGE 1. TheCompanywill indemnifytheinsured against lossof ordamagetotheMotorCarand/oritsaccessorieswhilst thereonby (a) accidentalexternalmeans (b) fire external explosionself-ignitionorlightningorfrost (C) burglary,house-breakingortheft (d) maliciousact (e) riot,strike (# flood,hail,wind,hurricane,cyclone,tomado,ortyphoon (g) earthquakevolcaniceruptionorotherconvulsionofnatureand (h) whilstintransitbyair,roadrail inlandwaterway.liftorelevator. 2. Thecompanyshallnotbeliabletomakeanypaymentinrespectof(a)consequential lossdepreciationwearandtearmechanical orelectricalbreakdowns failuresorbreakage(b)damage to tyres andbatteryunlesstheMotorCarisdamagedat thesame time,insuchcasestheliabilityof the company islimited to50 3.In theeventof theMotorCarbeingdisabledbyreasonof lossordamagecoveredunderthispolicy thecompanywillbearthereasonablecostofprotection and removaltothenearestrepairersandofredeliveryto theinsuredbutnotexceedinginallRs.5o0inrespectofanyoneaccident. (a)the estimated costof suchrepair doesnotexceedRs.500 (b) thecompanyisfurnishedforthwithwithadetailedestimateof thecostand (C) SECTIONII-LIABILITYTOTHIRDPARTIES 1.TheCompanywillindemnifytheInsured intheeventof accidentcausedbyorarisingoutof theuseof theMotorCaragainstallsumsincliding claimant'scost"
+          }
+        ],
+        "timings": {
+          "embedding_ms": 58.94,
+          "retrieval_ms": 10.87,
+          "generation_ms": 0.54,
+          "total_ms": 89.96
+        },
+        "model": "llama-3.3-70b-versatile",
+        "cached": false,
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "error": null
+      },
+      "abstained": true
+    },
+    {
+      "id": "Q43",
+      "category": "unanswerable",
+      "question": "What is the maximum coverage limit for jewellery under the home insurance policy?",
+      "reference_answer": "The home policy does not state a specific jewellery limit. It says valuables including jewellery, coins, curiosities and similar items are not covered unless specifically included in the schedule.",
+      "answerable": false,
+      "response": {
+        "request_id": "cfaa0355f56f4daa",
+        "question": "What is the maximum coverage limit for jewellery under the home insurance policy?",
+        "answer": "I cannot answer this from the available policy documents.",
+        "abstained": true,
+        "sources": [
+          {
+            "index": 1,
+            "doc_id": "8d2a051fcdd9761e",
+            "title": "Home Insurance Policy Wording",
+            "page": 11,
+            "section": "FORMA",
+            "score": 0.68265986,
+            "cited": false,
+            "text": "FORMA Attached toPolicy No. Godowns A. Warranted thatduring thecurrencyof thispolicy,nogoodsother thanpiece-goods,umbrellas,umbrellafittings yamsand/or twist and all textile fabrics nbales and/or cases and/ormetals inblocks,slabs or otherwiseunmanufactured and/or ores,be stored in the building(s) to which the insurance applies. Pieces andparcels ofold iron and other metals which canno longerbe used asmanufactured goods and are tobe melted and worked up again,may be deemed to be and be rated asMetals in blocks or slabs.\u201dTin and Teme Plates andSheets are not to be deemed,unmanufactured metals. B. process be carried on in the building(s) to which this insurance applies. C. Warrantd hatduring thcurencyofthiolicy,ocottn andthervetablefbreju,coir,clluloidr celluloid goods orinflammable liquid having a flash point below 150\u00b0F(65\"C)(close test) or paints orvarnishes or disinfectants liquids or insecticides or turpentine or _thinners in sealed tins or drums having a flash point below 73\u00b0F(23\u00b0C)(close test)orkerosene,be stored in the building(s) to which this insurance applies C1 Warranted that during the currency of thispolicy no cotton and/orcottonwaste and other vegetable fibre in other than fully pressed bales,or any other hazardous goods be stored in the buildings to which this insurance applies. C2 Warranted that during thecurrency of thispolicyno jute,inother than fullypressed bales,or any other hazardous goods be stored in the buildings to which this insurance applies. Retail D. Warranted that during the currency of this policy,no hazardous goods be contained in the building(s) to whichthis Premises insurance applies. The presence of hazardous goods not exceeding 1 per cent of the total value of the stock(or,in the case ofa buildingenibracinga number ofretail shops,notexceeding1per cent of thevalue of the stockineach shop) shall not be deemed a breach of this warranty provided that the I per cent allowance shall in no instance includemore than six gallonsof petrol or othervolatile spirit. E."
+          },
+          {
+            "index": 2,
+            "doc_id": "cdc020b0c31acdd9",
+            "title": "International Air Travel Policy Wording",
+            "page": 6,
+            "section": "8) Loss of Passport",
+            "score": 0.62649226,
+            "cited": false,
+            "text": "8) Loss of Passport: In case of loss of the Insured's passport, while abroad, the Company will take charge of the expenses of the replacements necessary for obtaining a new passport or equivalent consular document. The maximum limit of the expenses for this benefit will be USD 300. 9) Connection services: Whilst travelling abroad, the Insured will be entitled to contact the Assistance Company in order to obtain miscellaneous services in the country where he is located and in particular rental car referral and reservation and legal and administrative information and referral. Any miscellaneous service required by the insured not covered through this policy shall remain at his own charge. 10) Delivery of Medication: The Company will arrange to send medicines to the insured, which are prescribed, as urgent by a doctor and which are not available in the place to which the Insured has travelled. 11) Emergency return home following death of a close family member: When an Insured's trip/journey is interrupted by the death of a close relative (spouse, parents, children, grandparents, grandchildren, siblings, mother and father in law, brothers and sisters in law), the Company will meet the cost of travel to the usual country of residence, whenever he/she is unable to travel by his/her own means of transport or the means of transport hired for the trip. However, the Insured shall be required to furnish the evidence, documents or certificates of the event, interrupting the journey (death certificate). This cover is subject to a limit provided by the referred plan. 12) Long distance Medical Information Service: The medical information will be provided to the Insured by Company's doctor upon request from the insured. The service is not to be considered in any case as a diagnosis but it is a connection service. 13) Medical referral/appointment of local medical specialist: Through the Assistance Company call centre, the insured will be given access and referred to any agreed medical centre or medical practitioner of the Assistance international network. 14) Relay of Urgent Messages: At the Insured's request, the Company will arrange to convey urgent or justified messages relating to urgent matters. 15) Repatriation of family member travelling with the insured: Should the Insured be hospitalized due to sudden illness or accident for more than ten days or deceased, the Company will meet the cost of repatriating one immediate family member accompanying the Insured at the moment of the event, to his usual place of residence, when the latter is placed in the"
+          },
+          {
+            "index": 3,
+            "doc_id": "8d2a051fcdd9761e",
+            "title": "Home Insurance Policy Wording",
+            "page": 7,
+            "section": "RIOTANDSTRIKEENDORSEMENT",
+            "score": 0.66379505,
+            "cited": false,
+            "text": "RIOTANDSTRIKEENDORSEMENT ENDORSEMENTNo EXTENDINGTHEINSURANCE under Policy No ofthe in the name of. It is hereby agreed and declared that notwithstanding anything in the within written Policy contained to the contrary the insurance under this Policy shall extend to cover Riot and Strike damage which for the purpose of this endorsement shallmean (subject always to the Special Conditions hereinafter contained) Loss of or damage to the property insured directly caused by: The act of any person taking part together with others in any disturbance of the public peace (whether in connection with a strikeor lockout or not) notbeing an occurrence mentioned in Condition-ll of the Special Conditions hereof. 2. The action of any lawfully constituted authority in suppressing or attempting to suppress any such disturbance or in minimising the consequences of any such disturbance. 3. The wilful act of any striker or locked-out worker done in furtherance of a strike or inresistance toa lockout. 4. The action of any lawfully constituted authorityinpreventing or attempting toprevent any such act or in minimising the consequences of any such act. SPECIALCONDITIONSAPPLICABLETOTHISEXTENSION This insurance does not cover: (a) Loss of earnings,loss by delay,loss ofmarket or other consequential or indirect loss or damage of anykind or description whatsoever. (b) Loss or damage resultingfrom total or partial cessation of work or the retardingor interruption orcessation ofany process or operation. (c) Loss or damage occasionedby permanent or temporary dispossession resultingfrom confiscation, commandeering or requisition by any lawfully constituted authority (d) Loss or damage occasionedby permanent or temporary dispossession of any buildingresulting from the unlawful occupation by any person of suchbuilding. (e) Loss or damage directly or indirectly caused by or arising from or in consequence ofor contributed to by nuclear weaponsmaterial PROVIDED nevertheless that the Company is not relieved under (c) or (d) above of any liability to the Insured in respect of physical damage to the property insured occurring before dispossession or during temporary dispossession. This insurance does not cover loss or damage directly or indirectly caused by or arising from orim consequence oforcontributed to by ionisingradiations or contaminationbyradioactivity from anynuclearfuelor from any nuclear waste from the combustion of nuclear fuel. For the purposes of this Condition I (i) only combustion shall include any self-sustaining process of nuclear fission. I1"
+          },
+          {
+            "index": 4,
+            "doc_id": "8d2a051fcdd9761e",
+            "title": "Home Insurance Policy Wording",
+            "page": 13,
+            "section": "Attached to andformingpart of thePolicyNo",
+            "score": 0.6262469,
+            "cited": false,
+            "text": "Attached to andformingpart of thePolicyNo. EARTHQUAKECLAUSES (1) EXCESSCLAUSE It is understood and agreed that each and every loss under thePolicy caused by Earthquake (other than loss or damage by Fire so caused) shall be subject to a deductible of Rs.15,000/ Thewords in brackets to be omitted if loss or damage byFire caused byEarthquake innot covered asper theSpecial Provision to Special ConditionNo.4 N.B.This clause is not applicable to goods and/or materials stored or lying in the open. (2) ONUSOFPROOFCLAUSE In the event of the Insured making any claim for loss or damage under this Policy he must (if so requiredby the Company)prove that the loss or damage was occasioned by or through or in consequence of earthquake. ENDORSEMENT The following Endorsement wordingsshall beobligatory in all caseswhere earthquakerisks are included bymeans of theEndorsement of an ordinary fire policy: WHEREEARTHQUAKEFIRECOVERISGRANTED: \u201cIn consideration of the payment by the insured to the company of the name of additional premium, the Company agrees notwithstanding what is stated in the printed conditions of thispolicy to the contrary,that this insurance covers loss ordamageby fire to any of the propertyinsured by thispolicy occasioned by or through or in consequence of earthquake\". (2) WHEREEARTHQUAKESHOCKRISKISALSOINCLUDED: \"In consideration of the payment by the insured to the company of the sum of additional premium,the Company agreesnotwithstanding what is stated in theprinted conditions of this policy to the contrary,that this insurance covers loss or damage (including loss or damage byFIRE) to any of the property insured by this policy occasioned by or through or in consequence of earthquake\u201d. Provided always that all the conditions of thispolicy shall apply (except in so far as they may be hereby expressly varicd) and that any reference therein to loss or damage by fire shall be deemed to apply also to loss or damage directlycausedby any of theperilswhich this insurance extends toincludebyvirtue of thisEndorsement."
+          },
+          {
+            "index": 5,
+            "doc_id": "cdc020b0c31acdd9",
+            "title": "International Air Travel Policy Wording",
+            "page": 3,
+            "section": "2) Loss of credit card",
+            "score": 0.63012636,
+            "cited": false,
+            "text": "2) Loss of credit card If during a trip abroad, the Insured were deprived of cash due to loss of credit card, the Company will advance funds on behalf of an Insured up to USD 1,000. The Insured will be required to repay any sum advanced in within 45 days. The Assistance Company will require valid counter guarantee or deposit prior to any fund advance related to such fund advance. 3) Emergency Dental Care If necessary, the Company will provide the Insured party with the dental assistance required abroad. This cover is subject to a limit of (According to the selected schedule) per Insured per year, and in the aggregate with a deductible of (According to the selected schedule) each and every claim. This coverage is restricted to the treatment of pain, infection and removal of the tooth affected. 4) Compensation for in-flight loss of baggage checked-in The Company will supplement the compensation for which the carrier is liable up to a limit of (According to the selected schedule), as a sum of both compensation payments, for the collection of baggage and possessions checked in by each Insured, in the event of loss during the carriage by air performed by the carrier company, for the purpose of which the Insured shall furnish a list of the contents including the estimated price and date of purchase of each item, as well as the Settlement of the compensation payment by the carrier. Compensation payment for loss will be calculated according to the procedures recommended by international carriage by air organizations. The minimum period of time that must elapse for the baggage to be considered to have been lost once and for all will be that stipulated by the carrier company, with a minimum of 21 days. Money, jewellery, debit and credit cards, and any type of document are excluded from this guarantee. The guarantees relating to baggage and personal possessions that belong to the Insured are those listed in this article, and will be provided according to the conditions set out below. In all cases, the original certificate of the carrier or complaint, reporting the occurrence of the loss/accident must be furnished. Medical Expense Limit for Covid-19 - USD Up to 25,000 50,000 100,000 PKR PKR PKR 7 705.00 987.00 1,128.00 14 1,409.25 1,973.25 2,255.25 21 2,114.25 2,960.25 3,383.25"
+          }
+        ],
+        "timings": {
+          "embedding_ms": 67.76,
+          "retrieval_ms": 22.34,
+          "generation_ms": 4.35,
+          "total_ms": 126.61
+        },
+        "model": "llama-3.3-70b-versatile",
+        "cached": false,
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "error": null
+      },
+      "abstained": true
+    },
+    {
+      "id": "Q44",
+      "category": "unanswerable",
+      "question": "What is the email address of UBL Insurers' grievance focal person?",
+      "reference_answer": "The wordings contain a complaints section with a blank focal-person table, and list external forums (Federal Insurance Ombudsman, SECP dispute committees) but do not give a specific UBL grievance focal-person email address.",
+      "answerable": false,
+      "response": {
+        "request_id": "7118470f01f64b65",
+        "question": "What is the email address of UBL Insurers' grievance focal person?",
+        "answer": "I cannot answer this from the available policy documents.",
+        "abstained": true,
+        "sources": [
+          {
+            "index": 1,
+            "doc_id": "ae80d89e9b74db65",
+            "title": "Domestic Air Travel Policy Wording",
+            "page": 16,
+            "section": "Complaints in respect of Insurance Policy",
+            "score": 0.68634546,
+            "cited": false,
+            "text": "Complaints in respect of Insurance Policy \\\ufffdIf you have any complaint or grievance against the insurance company, agent, or bank representative in respect of your insurance policy, you may file your complaint directly with the insurance company at the following address: Name of the Insurer Name of the focal person for grievance handling Designation Email Contact Number (Landline & Cell phone) Postal Address However, in case if the insurance company fails to address your grievance, you may file your complaint with other external independent forums at the following addresses: (1) FEDERAL INSURANCE OMBUDSMAN 2nd Floor, Pakistan Red Crescent Society Annexe Building, Plot # 197/5 Dr. Doud Pota Road Karachi Phone: 021-99207761-62 Website: www.fio.gov.pk/ Note: Policyholders from any part of Pakistan, AJK/Gilgit Baltistan may approach FIO (2) Official Coordinator, Small Disputes Resolution Committee -Karachi Specialized Companies Division, 5th Floor, State Life Building No. 2, Wallace Road, Off. I. I. Chundrigar Road, Karachi. Phone: 021-32414204 Email: sdrc.khi@secp.gov.pk Note: Policyholders belonging to provinces of Sindh and Baluchistan may approach this Committee (3) Official Coordinator, Small Disputes Resolution Committee -Lahore Company Registration Office \\\ufffd Lahore, Associate House, 3rd & 4th Floor, 7-Egerton Road, Lahore. Phone: 042-99204962-66 Email: sdrc.lhr@secp.gov.pk This PDF document was edited with Icecream PDF Editor. Upgrade to PRO to remove watermark."
+          },
+          {
+            "index": 2,
+            "doc_id": "ae80d89e9b74db65",
+            "title": "Domestic Air Travel Policy Wording",
+            "page": 17,
+            "section": "Note: Policyholders from all districts of Punjab except Bhakkar, Khushab, Mianwali, Jhelum,",
+            "score": 0.5625812,
+            "cited": false,
+            "text": "Note: Policyholders from all districts of Punjab except Bhakkar, Khushab, Mianwali, Jhelum, Chakwal, Rawalpindi and Attock may approach this Committee (4) Official Coordinator, Small Disputes Resolution Committee-Islamabad Insurance Division, 3rd Floor, NIC Building, 63-Jinnah Avenue, Blue Area, Islamabad. Phone: 051-9207091-4 Email: sdrc.isb@secp.gov.pk Note: Policyholders belonging to Islamabad Capital Territory, Khyber Pakhtunkhwa, Gilgit Baltistan, Azad Jammu & Kashmir and the western side of the province of Punjab (i.e. Bhakkar, Khushab, Mianwali, Jhelum, Chakwal, Rawalpindi and Attock districts) may approach this Committee Complaint against an insurance company may also be filed with Securities and Exchange Commission of Pakistan (insurance regulator in Pakistan) at the following address: Securities and Exchange Commission of Pakistan (SECP) NIC Building, 63-Jinnah Avenue, Blue Area, Islamabad. Phone: Toll free 080088008 / 051-9207091-4 Email: complaints@secp.gov.pk https://sdms.secp.gov.pk/ (for online filing of complaints) Note: Policyholders from any part of Pakistan, AJK/Gilgit Baltistan may approach SECP This PDF document was edited with Icecream PDF Editor. Upgrade to PRO to remove watermark."
+          },
+          {
+            "index": 3,
+            "doc_id": "3b9719692ad6295c",
+            "title": "Motor Insurance Policy Wording (Private Car)",
+            "page": 1,
+            "section": "UBL INSURERS",
+            "score": 0.5683602,
+            "cited": false,
+            "text": "UBL INSURERS LIMITED Head Office: 126-C,JamiCommercial,StreetNo.14,Phase-Vll,DHA,Karachi,Pakistan. UAN:111-845-111FaX:(92-21)35314504 www.ublinsurers.com,uilcomplain@ublinsurers.com Private Car Policy hasapplied totheCompanyfortheinsurancehereinaftercontained andhaspaidoragreedtopaythepremiunasconsiderationforsuchinsuranceinrespectof accident loss ordamageoccurringduring thePeriodof Insurance. Now thisPolicyWitnesseth: ThatsubjecttotheTermsExceptionsandConditionscontainedhereinorendorsedorotherwiseexpressedhereon SECTION1-LOSSORDAMAGE 1. TheCompanywill indemnifytheinsured against lossof ordamagetotheMotorCarand/oritsaccessorieswhilst thereonby (a) accidentalexternalmeans (b) fire external explosionself-ignitionorlightningorfrost (C) burglary,house-breakingortheft (d) maliciousact (e) riot,strike (# flood,hail,wind,hurricane,cyclone,tomado,ortyphoon (g) earthquakevolcaniceruptionorotherconvulsionofnatureand (h) whilstintransitbyair,roadrail inlandwaterway.liftorelevator. 2. Thecompanyshallnotbeliabletomakeanypaymentinrespectof(a)consequential lossdepreciationwearandtearmechanical orelectricalbreakdowns failuresorbreakage(b)damage to tyres andbatteryunlesstheMotorCarisdamagedat thesame time,insuchcasestheliabilityof the company islimited to50 3.In theeventof theMotorCarbeingdisabledbyreasonof lossordamagecoveredunderthispolicy thecompanywillbearthereasonablecostofprotection and removaltothenearestrepairersandofredeliveryto theinsuredbutnotexceedinginallRs.5o0inrespectofanyoneaccident. (a)the estimated costof suchrepair doesnotexceedRs.500 (b) thecompanyisfurnishedforthwithwithadetailedestimateof thecostand (C) SECTIONII-LIABILITYTOTHIRDPARTIES 1.TheCompanywillindemnifytheInsured intheeventof accidentcausedbyorarisingoutof theuseof theMotorCaragainstallsumsincliding claimant'scost"
+          },
+          {
+            "index": 4,
+            "doc_id": "3f9e8ee930dad928",
+            "title": "Personal Accident Insurance Policy Wording",
+            "page": 3,
+            "section": "UBLINSURERS",
+            "score": 0.6117115,
+            "cited": false,
+            "text": "UBLINSURERS LIMITED HeadOffice 126-C,JamiCommercial,StreetNo.14,Phase-VI,DHA,Karachi,Pakistan. UAN:111-845-111,Fax:(92-21)35314504 www.ublinsurers.com 24/7MUHAFIZACCIDENTINSURANCE TheInsured isrequestedtoread thisPolicyand,ifitisincorrect,returnit immediatelyforcorrection"
+          },
+          {
+            "index": 5,
+            "doc_id": "3f9e8ee930dad928",
+            "title": "Personal Accident Insurance Policy Wording",
+            "page": 1,
+            "section": "UBLINSURERS",
+            "score": 0.5481047,
+            "cited": false,
+            "text": "UBLINSURERS LIMITED Head Office 126-C,JamiCommercial,teetNo.14,Phase-Vl,DHAKarachi,Pakistan. UAN:111-845-111,FaX:(92-21)35314504 www.ublinsurers.com 24/7MUHAFIZACCIDENTINSURANCE Whereas the Insurednamed inthescheduleof thispolicybyaproposal and declarationwhichshall be thebasisof this contractand is deemed tobeincorporated herein hasapplied to UBLINSURERS LIMITED(hereinafter called\u201cthe Company\")forthis insurancehereinaftercontained andhaspaidoragreed topay thepremium in thescheduleasconsiderationforsuchInsurance. NowthisPolicywitnesseth thatsubject to theterms,exceptions and conditionscontained hereinorendorsed hereon, if at any time during anyperiodof insurance,the Insuredshallsustain anybodily injury caused byaccidental external and disablementasdefined intheSchedule,theCompanywillpaytothelnsuredorin theeventofhisdeath,tohislegal personalrepresentative the compensationstated in theSchedule. Providedalwaysthat: 1) Deathorpermanentdisablement takesplacewithin twelvecalendar monthsof theoccurrenceof the injury a) Compensationshall notbepayableundermore than one of the itemsof theScheduleofcompensation in respectofconsequences of the same accident(exceptof any compensationpayable hereunder inrespect b) Noweeklycompensationshallbecomepayableuntil total amount thereofhasbeen ascertainedandagreed, if,neverthelesspaymentbemadeforweeklycompensation theamountsopaidshall bedeductedfromany lumpsumbecomingclaimableinrespectof thesameaccident. 2) periodof insurance,the Sum Insured. DEFINITIONS 1. \"BODILYINJURY\"meansbodilyinjurywhich a)issustainedbytheInsuredduring theperiodof insurance and; b)iscausedbyexternal violentandvisiblemeansand: c)issolely and independently of any other cause,except illness directly resulting from,or medical or surgical calendarmonthsfromthedateoftheaccidentbywhichsuchinjuryiscaused. 2. \u201cAccIDENT\u201dmeans a sudden,unexpected,unusual,specificeventwhich occurs atan identifiable timeand place. 3."
+          }
+        ],
+        "timings": {
+          "embedding_ms": 76.65,
+          "retrieval_ms": 8.38,
+          "generation_ms": 0.66,
+          "total_ms": 110.74
+        },
+        "model": "llama-3.3-70b-versatile",
+        "cached": false,
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "error": null
+      },
+      "abstained": true
+    },
+    {
+      "id": "Q45",
+      "category": "unanswerable",
+      "question": "What is the premium for 30 days of international travel insurance to Europe?",
+      "reference_answer": "The policy wordings do not contain premium rates for international travel; the premium depends on the selected plan and is shown in the policy schedule.",
+      "answerable": false,
+      "response": {
+        "request_id": "f3fcc2442e7144f5",
+        "question": "What is the premium for 30 days of international travel insurance to Europe?",
+        "answer": "I cannot answer this from the available policy documents.",
+        "abstained": true,
+        "sources": [
+          {
+            "index": 1,
+            "doc_id": "cdc020b0c31acdd9",
+            "title": "International Air Travel Policy Wording",
+            "page": 20,
+            "section": "g) Those derived from radioactive nuclear energy",
+            "score": 0.6285647,
+            "cited": false,
+            "text": "g) Those derived from radioactive nuclear energy h) Those caused when the Insured takes part in bets, challenges or brawls, save in the case of legitimate defence or necessity i) Illness or injuries existing prior to the claim, unless expressly included in the Private or Special Conditions and subject to payment of the relevant surcharge premium j) Those that occur as a result of the participation by the Insured in competitions, sports, and preparatory or training tests k) Engaging in the following sports: motor racing or motorcycle racing in any of its modes, big game hunting outside European territory, underwater diving using artificial lung, navigation in international waters in craft not intended for the public transport of passengers, horse riding, climbing, pot holing, boxing, wrestling in any of its modes, martial arts, parachuting, hot air ballooning, free falling, gliding and, in general, any sport or recreational activity that is notoriously dangerous. l) Participation in competitions or tournaments organized by sporting federations or similar organizations m) Skiing and/or similar sports, unless coverage for it has been expressly agreed n) The use, as a passenger or crew, of means of air navigation not authorized for the public transport of travelers, as well as helicopters o) The accidents deemed legally to be work or labour accidents, consequence of a risk inherent to the work performed by the Insured 3. In addition to the previous exclusions, the following benefits are not covered by this insurance: a) The services arranged by the Insured on his/her own behalf, without prior communication or without the consent of the Company, except in the case of urgent necessity. In that event, the Insured must furnish the Company with the vouchers and original copies of the invoices. b) Your claim arises directly or indirectly from any journey for the purposes of obtaining any form of treatment overseas or any elective treatment that you choose to undertake. b) Illnesses or injuries arising from chronic ailments or from those that existed prior to the inception date of the policy. c) Death as a result of suicide and the injuries or after-effects brought about by attempted suicide. d) Those derived from illnesses or pathological states caused by the voluntary consumption of alcohol, drugs, toxic substances, narcotics or medicines acquired without medical prescription, as well as any kind of mental illness or mental imbalance. e) Those derived from renunciation of or delay, on the part of the Insured or persons responsible"
+          },
+          {
+            "index": 2,
+            "doc_id": "cdc020b0c31acdd9",
+            "title": "International Air Travel Policy Wording",
+            "page": 6,
+            "section": "8) Loss of Passport",
+            "score": 0.68012893,
+            "cited": false,
+            "text": "8) Loss of Passport: In case of loss of the Insured's passport, while abroad, the Company will take charge of the expenses of the replacements necessary for obtaining a new passport or equivalent consular document. The maximum limit of the expenses for this benefit will be USD 300. 9) Connection services: Whilst travelling abroad, the Insured will be entitled to contact the Assistance Company in order to obtain miscellaneous services in the country where he is located and in particular rental car referral and reservation and legal and administrative information and referral. Any miscellaneous service required by the insured not covered through this policy shall remain at his own charge. 10) Delivery of Medication: The Company will arrange to send medicines to the insured, which are prescribed, as urgent by a doctor and which are not available in the place to which the Insured has travelled. 11) Emergency return home following death of a close family member: When an Insured's trip/journey is interrupted by the death of a close relative (spouse, parents, children, grandparents, grandchildren, siblings, mother and father in law, brothers and sisters in law), the Company will meet the cost of travel to the usual country of residence, whenever he/she is unable to travel by his/her own means of transport or the means of transport hired for the trip. However, the Insured shall be required to furnish the evidence, documents or certificates of the event, interrupting the journey (death certificate). This cover is subject to a limit provided by the referred plan. 12) Long distance Medical Information Service: The medical information will be provided to the Insured by Company's doctor upon request from the insured. The service is not to be considered in any case as a diagnosis but it is a connection service. 13) Medical referral/appointment of local medical specialist: Through the Assistance Company call centre, the insured will be given access and referred to any agreed medical centre or medical practitioner of the Assistance international network. 14) Relay of Urgent Messages: At the Insured's request, the Company will arrange to convey urgent or justified messages relating to urgent matters. 15) Repatriation of family member travelling with the insured: Should the Insured be hospitalized due to sudden illness or accident for more than ten days or deceased, the Company will meet the cost of repatriating one immediate family member accompanying the Insured at the moment of the event, to his usual place of residence, when the latter is placed in the"
+          },
+          {
+            "index": 3,
+            "doc_id": "cdc020b0c31acdd9",
+            "title": "International Air Travel Policy Wording",
+            "page": 5,
+            "section": "i. the death, accidental bodily injury or illness of the Insured or the death, accidental bodily",
+            "score": 0.7022604,
+            "cited": false,
+            "text": "in respect of an immediate family member or a person appointed by the insured and having the same country of residence as the member, considering the Insured was travelling alone: Economy air transport ticket or 1st Class rail ticket to the place of hospitalization. Accommodation expenses there, up to a limit of USD 100 per day for a maximum of 10 days."
+          },
+          {
+            "index": 4,
+            "doc_id": "cdc020b0c31acdd9",
+            "title": "International Air Travel Policy Wording",
+            "page": 2,
+            "section": "Serious illness",
+            "score": 0.68612194,
+            "cited": false,
+            "text": "Serious illness: A change in health that requires admission to hospital and which, in the opinion of the Company\u2019s medical team, which involves risk of death Injury: A medical problem caused by a sudden and severe external reason beyond the control of the Insured, within the validity period of this policy Serious injury: An injury, which in the opinion of the Company\u2019s medical team, which involves risk of death \u201cPandemic\u201d A pandemic is defined as \u201can epidemic occurring worldwide, or over a very wide area, crossing international boundaries and usually affecting a large number of people Cover: Consequent upon an unforeseen event happening during the course of a journey outside the Usual Country of Residence, the Company will provide the Insured with the immediate material assistance as specified under the benefits set out in this Policy, provided that the event does not occur outside the Geographical Limits Cover trip: A covered trip shall mean a trip undertaken by the Insured outside his usual country of residence. The Covered Trip commences when the Insured starts the direct journey from home to the exit point of his usual country of residence and ceases when the Insured first returns home. The maximum duration of anyone Covered Trip must not exceed 62 days or 92 days Coronavirus disease: Coronavirus disease (COVID-19) is an infectious disease caused by a newly discovered coronavirus. Most people infected with the COVID-19 virus will experience mild to moderate respiratory illness and recover without requiring special treatment Benefits: 1) Medical expenses and Hospitalization abroad In the event of illness or injury of the insured occurring outside the Usual Country of Residence, The Company will meet the usual, customary, necessary and reasonable costs of hospitalization, surgery, medical fees and pharmaceutical products, prescribed by the attending doctor. The Company\u2019s medical team will maintain the telephone contacts necessary with the centre and with the doctors attending to the Insured to supervise the provision of proper health care. This cover is subject to a limit of (According to selected schedule) per Insured per year, and in the aggregate with a deductible of (According to the selected schedule) each and every claim. Any miscellaneous service required by the Insured not covered through this policy shall remain at his own charge. The Company shall pay for necessary and reasonable medical expenses if the insured person suffers from coronavirus covid - 19 during his/her insured trip incurred in a hospital, up to maximum as stated in the table of benefits of specified coverage for coronavirus covid - 19."
+          },
+          {
+            "index": 5,
+            "doc_id": "cdc020b0c31acdd9",
+            "title": "International Air Travel Policy Wording",
+            "page": 3,
+            "section": "2) Loss of credit card",
+            "score": 0.6859261,
+            "cited": false,
+            "text": "2) Loss of credit card If during a trip abroad, the Insured were deprived of cash due to loss of credit card, the Company will advance funds on behalf of an Insured up to USD 1,000. The Insured will be required to repay any sum advanced in within 45 days. The Assistance Company will require valid counter guarantee or deposit prior to any fund advance related to such fund advance. 3) Emergency Dental Care If necessary, the Company will provide the Insured party with the dental assistance required abroad. This cover is subject to a limit of (According to the selected schedule) per Insured per year, and in the aggregate with a deductible of (According to the selected schedule) each and every claim. This coverage is restricted to the treatment of pain, infection and removal of the tooth affected. 4) Compensation for in-flight loss of baggage checked-in The Company will supplement the compensation for which the carrier is liable up to a limit of (According to the selected schedule), as a sum of both compensation payments, for the collection of baggage and possessions checked in by each Insured, in the event of loss during the carriage by air performed by the carrier company, for the purpose of which the Insured shall furnish a list of the contents including the estimated price and date of purchase of each item, as well as the Settlement of the compensation payment by the carrier. Compensation payment for loss will be calculated according to the procedures recommended by international carriage by air organizations. The minimum period of time that must elapse for the baggage to be considered to have been lost once and for all will be that stipulated by the carrier company, with a minimum of 21 days. Money, jewellery, debit and credit cards, and any type of document are excluded from this guarantee. The guarantees relating to baggage and personal possessions that belong to the Insured are those listed in this article, and will be provided according to the conditions set out below. In all cases, the original certificate of the carrier or complaint, reporting the occurrence of the loss/accident must be furnished. Medical Expense Limit for Covid-19 - USD Up to 25,000 50,000 100,000 PKR PKR PKR 7 705.00 987.00 1,128.00 14 1,409.25 1,973.25 2,255.25 21 2,114.25 2,960.25 3,383.25"
+          }
+        ],
+        "timings": {
+          "embedding_ms": 77.64,
+          "retrieval_ms": 16.7,
+          "generation_ms": 1.21,
+          "total_ms": 118.53
+        },
+        "model": "llama-3.3-70b-versatile",
+        "cached": false,
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "error": null
+      },
+      "abstained": true
+    }
+  ]
+}

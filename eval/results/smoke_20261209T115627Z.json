@@ -1,0 +1,75 @@
+{
+  "timestamp": "20261209T115627Z",
+  "base_url": "http://localhost:8080",
+  "passed": 11,
+  "total": 11,
+  "checks": [
+    {
+      "name": "gateway /health is ok",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "root advertises the API",
+      "ok": true,
+      "detail": {
+        "service": "RAGOps API Gateway",
+        "version": "1.0.0",
+        "docs": "/docs",
+        "endpoints": [
+          "/v1/query",
+          "/v1/ingest",
+          "/v1/documents",
+          "/v1/jobs",
+          "/health",
+          "/metrics"
+        ]
+      }
+    },
+    {
+      "name": "5 documents are indexed",
+      "ok": true,
+      "detail": "found 5"
+    },
+    {
+      "name": "index contains chunks",
+      "ok": true,
+      "detail": "97 chunks"
+    },
+    {
+      "name": "query returns an answer",
+      "ok": true,
+      "detail": "[MOCK LLM] According to [Domestic Air Travel Policy Wording, page 1], Domestic air travel Policy Wordings Definition: Accident / Accidental: means a sudden, unforeseen, uncontrollable and unexpected p"
+    },
+    {
+      "name": "query returns sources",
+      "ok": true,
+      "detail": 5
+    },
+    {
+      "name": "query returns a request id",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pipeline timings are present",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "second identical query is served from cache",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "unanswerable question abstains",
+      "ok": true,
+      "detail": "I cannot answer this from the available policy documents."
+    },
+    {
+      "name": "gateway exports RAG metrics",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

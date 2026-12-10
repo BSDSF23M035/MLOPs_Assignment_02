@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-09T12:38:36.333879+00:00",
+  "base_url": "http://localhost:8080",
+  "results": [
+    {
+      "requests": 20,
+      "success": 20,
+      "failures": 0,
+      "success_rate": 1.0,
+      "duration_s": 18.108,
+      "sample_errors": [],
+      "scenario": "retrieval-replica-paused",
+      "victim": "8f80d5672324",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

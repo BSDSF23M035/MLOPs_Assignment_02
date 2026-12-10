@@ -1,0 +1,61 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 15s
+  scrape_timeout: 8s
+  external_labels:
+    stack: ragops
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  # DNS service discovery resolves every replica of a Compose service, so
+  # `docker compose up -d --scale retrieval=4` is scraped without a reload.
+  - job_name: gateway
+    dns_sd_configs:
+      - names: ["gateway"]
+        type: A
+        port: 8000
+        refresh_interval: 10s
+  - job_name: embedding
+    dns_sd_configs:
+      - names: ["embedding"]
+        type: A
+        port: 8000
+        refresh_interval: 10s
+  - job_name: retrieval
+    dns_sd_configs:
+      - names: ["retrieval"]
+        type: A
+        port: 8000
+        refresh_interval: 10s
+  - job_name: generation
+    dns_sd_configs:
+      - names: ["generation"]
+        type: A
+        port: 8000
+        refresh_interval: 10s
+  - job_name: ingestion
+    dns_sd_configs:
+      - names: ["ingestion"]
+        type: A
+        port: 8000
+        refresh_interval: 10s
+  - job_name: qdrant
+    static_configs:
+      - targets: ["qdrant:6333"]
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]
+  - job_name: docker-stats
+    static_configs:
+      - targets: ["docker-stats:9101"]
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+  - job_name: loki
+    static_configs:
+      - targets: ["loki:3100"]
+  - job_name: grafana
+    static_configs:
+      - targets: ["grafana:3000"]

@@ -1,0 +1,18 @@
+log_level: INFO
+telemetry_disabled: true
+
+service:
+  host: 0.0.0.0
+  http_port: 6333
+  grpc_port: 6334
+  enable_tls: false
+
+storage:
+  storage_path: /qdrant/storage
+  snapshots_path: /qdrant/snapshots
+  on_disk_payload: true
+
+optimizers:
+  deleted_threshold: 0.2
+  vacuum_min_vector_number: 1000
+  default_segment_number: 2

@@ -1,0 +1,7 @@
+ragas==0.2.15
+langchain-openai==0.2.14
+langchain-community==0.3.27
+datasets==3.2.0
+pandas==2.2.3
+openpyxl==3.1.5
+nest-asyncio==1.6.0

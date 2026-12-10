@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-12-09T12:26:49.241958+00:00",
+  "base_url": "http://localhost:8080",
+  "results": [
+    {
+      "requests": 20,
+      "success": 20,
+      "failures": 0,
+      "success_rate": 1.0,
+      "duration_s": 609.503,
+      "sample_errors": [],
+      "scenario": "retrieval-replica-paused",
+      "victim": "8f80d5672324",
+      "passed": true
+    },
+    {
+      "requests": 8,
+      "success": 8,
+      "failures": 0,
+      "success_rate": 1.0,
+      "duration_s": 9.154,
+      "sample_errors": [],
+      "scenario": "redis-down",
+      "passed": true
+    },
+    {
+      "scenario": "generation-down",
+      "status": 503,
+      "payload": "{\"detail\":\"generation service unavailable\"}",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

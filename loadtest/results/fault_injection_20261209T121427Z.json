@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-09T12:14:27.203025+00:00",
+  "base_url": "http://localhost:8080",
+  "results": [
+    {
+      "scenario": "generation-down",
+      "status": 200,
+      "payload": "{\"request_id\": \"71d65d0b5ccb441f\", \"question\": \"What risks are covered under the motor insurance policy?\", \"answer\": \"[MOCK LLM] According to [Motor Insurance Policy Wording (Private Car), page 3], UBLINSURERS LIMITED MOTOR INSURANCE(PRIVATE CAR) LIMITATIONSASTOUSE Use onlyforsocial domesticandpleasurepurposes andforinsured\\u2019sbusiness.ThePolicydoesnotcoveruseforhireorrewardorfororganized anypurposeinconnectionwiththeMotorTrade DRIVER:ANYOFTHEFOLLOWING (a) THEINSUREDMAYALSODRIVEAPRIVATEMOTORC",
+      "passed": false
+    }
+  ],
+  "passed": false
+}

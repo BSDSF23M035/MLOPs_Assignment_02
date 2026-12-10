@@ -1,0 +1,94 @@
+groups:
+  - name: ragops-availability
+    rules:
+      - alert: ServiceDown
+        expr: up{job=~"gateway|retrieval|generation|embedding|ingestion|qdrant"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.job }} is down"
+          description: "Prometheus cannot scrape {{ $labels.job }} ({{ $labels.instance }}) for 2 minutes."
+
+      - alert: GatewayNoTraffic
+        expr: sum(rate(rag_requests_total{service="gateway",endpoint="/v1/query"}[10m])) == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No RAG queries in the last 15 minutes"
+          description: "The gateway is up but processed no queries. Check client load and ingress."
+
+  - name: ragops-performance
+    rules:
+      - alert: HighP95Latency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(rag_request_duration_seconds_bucket{service="gateway",endpoint="/v1/query"}[5m])) by (le)
+          ) > 10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "RAG p95 latency above 10s"
+          description: "p95 end-to-end query latency is {{ $value | humanize }}s for 5 minutes."
+
+      - alert: HighLLMLatency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(rag_stage_latency_seconds_bucket{stage="generation"}[5m])) by (le)
+          ) > 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "LLM generation p95 latency above 20s"
+          description: "The generation stage is slow ({{ $value | humanize }}s). Check provider status and rate limits."
+
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(rag_requests_total{status=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(rag_requests_total[5m])), 0.001)
+          > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "RAG error rate above 5%"
+          description: "5xx ratio is {{ $value | humanizePercentage }} over the last 5 minutes."
+
+      - alert: EmbeddingServiceSlow
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(rag_stage_latency_seconds_bucket{stage="embedding"}[5m])) by (le)
+          ) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Embedding p95 latency above 5s"
+          description: "Embedding is under pressure ({{ $value | humanize }}s). Consider scaling replicas."
+
+  - name: ragops-ingestion
+    rules:
+      - alert: IngestionFailures
+        expr: increase(rag_ingestion_failures_total[10m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Document ingestion failures detected"
+          description: "{{ $value | humanize }} ingestion failure(s) in the last 10 minutes."
+
+      - alert: IngestionStalled
+        expr: up{job="ingestion"} == 1 and on() (sum(rate(rag_requests_total{service="ingestion"}[30m])) == 0)
+        for: 30m
+        labels:
+          severity: info
+        annotations:
+          summary: "Ingestion service has no requests"
+          description: "No ingestion traffic for 30 minutes. Expected during idle periods."

@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-12-09T12:11:58.372666+00:00",
+  "service": "retrieval",
+  "requests": 120,
+  "concurrency": 8,
+  "cache": false,
+  "runs": [
+    {
+      "label": "scale-retrieval-1",
+      "timestamp": "2026-12-09T12:10:29.311187+00:00",
+      "base_url": "http://localhost:8080",
+      "concurrency": 8,
+      "requests": 120,
+      "warmup": 3,
+      "cache": false,
+      "top_k": 5,
+      "duration_s": 19.024,
+      "success": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 6.308,
+      "status_counts": {
+        "200": 120
+      },
+      "latency_ms": {
+        "mean": 1237.41,
+        "p50": 1216.95,
+        "p90": 1570.86,
+        "p95": 2095.68,
+        "p99": 2480.32,
+        "max": 2521.51
+      },
+      "sample_errors": []
+    },
+    {
+      "label": "scale-retrieval-2",
+      "timestamp": "2026-12-09T12:11:02.729372+00:00",
+      "base_url": "http://localhost:8080",
+      "concurrency": 8,
+      "requests": 120,
+      "warmup": 3,
+      "cache": false,
+      "top_k": 5,
+      "duration_s": 18.132,
+      "success": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 6.618,
+      "status_counts": {
+        "200": 120
+      },
+      "latency_ms": {
+        "mean": 1176.02,
+        "p50": 1148.25,
+        "p90": 1558.15,
+        "p95": 1637.18,
+        "p99": 1757.37,
+        "max": 1850.13
+      },
+      "sample_errors": []
+    },
+    {
+      "label": "scale-retrieval-4",
+      "timestamp": "2026-12-09T12:11:51.368998+00:00",
+      "base_url": "http://localhost:8080",
+      "concurrency": 8,
+      "requests": 120,
+      "warmup": 3,
+      "cache": false,
+      "top_k": 5,
+      "duration_s": 26.841,
+      "success": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 4.471,
+      "status_counts": {
+        "200": 120
+      },
+      "latency_ms": {
+        "mean": 1718.76,
+        "p50": 1694.19,
+        "p90": 2361.31,
+        "p95": 2489.29,
+        "p99": 2573.66,
+        "max": 2705.96
+      },
+      "sample_errors": []
+    }
+  ]
+}

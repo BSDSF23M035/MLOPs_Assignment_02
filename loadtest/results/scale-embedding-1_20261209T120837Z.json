@@ -1,0 +1,27 @@
+{
+  "label": "scale-embedding-1",
+  "timestamp": "2026-12-09T12:08:37.933591+00:00",
+  "base_url": "http://localhost:8080",
+  "concurrency": 8,
+  "requests": 120,
+  "warmup": 3,
+  "cache": false,
+  "top_k": 5,
+  "duration_s": 29.843,
+  "success": 120,
+  "errors": 0,
+  "error_rate": 0.0,
+  "throughput_rps": 4.021,
+  "status_counts": {
+    "200": 120
+  },
+  "latency_ms": {
+    "mean": 1941.06,
+    "p50": 1853.29,
+    "p90": 2767.55,
+    "p95": 2875.54,
+    "p99": 2997.52,
+    "max": 3024.83
+  },
+  "sample_errors": []
+}

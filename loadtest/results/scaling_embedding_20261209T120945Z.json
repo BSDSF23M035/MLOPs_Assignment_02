@@ -1,0 +1,93 @@
+{
+  "timestamp": "2026-12-09T12:09:45.243286+00:00",
+  "service": "embedding",
+  "requests": 120,
+  "concurrency": 8,
+  "cache": false,
+  "runs": [
+    {
+      "label": "scale-embedding-1",
+      "timestamp": "2026-12-09T12:08:37.933591+00:00",
+      "base_url": "http://localhost:8080",
+      "concurrency": 8,
+      "requests": 120,
+      "warmup": 3,
+      "cache": false,
+      "top_k": 5,
+      "duration_s": 29.843,
+      "success": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 4.021,
+      "status_counts": {
+        "200": 120
+      },
+      "latency_ms": {
+        "mean": 1941.06,
+        "p50": 1853.29,
+        "p90": 2767.55,
+        "p95": 2875.54,
+        "p99": 2997.52,
+        "max": 3024.83
+      },
+      "sample_errors": []
+    },
+    {
+      "label": "scale-embedding-2",
+      "timestamp": "2026-12-09T12:09:10.083054+00:00",
+      "base_url": "http://localhost:8080",
+      "concurrency": 8,
+      "requests": 120,
+      "warmup": 3,
+      "cache": false,
+      "top_k": 5,
+      "duration_s": 16.511,
+      "success": 119,
+      "errors": 1,
+      "error_rate": 0.0083,
+      "throughput_rps": 7.268,
+      "status_counts": {
+        "200": 119,
+        "502": 1
+      },
+      "latency_ms": {
+        "mean": 1053.97,
+        "p50": 969.31,
+        "p90": 1446.79,
+        "p95": 1827.53,
+        "p99": 2401.6,
+        "max": 2483.93
+      },
+      "sample_errors": [
+        "502: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.28.3</center>\r\n</body>\r\n</html>\r\n"
+      ]
+    },
+    {
+      "label": "scale-embedding-4",
+      "timestamp": "2026-12-09T12:09:39.971548+00:00",
+      "base_url": "http://localhost:8080",
+      "concurrency": 8,
+      "requests": 120,
+      "warmup": 3,
+      "cache": false,
+      "top_k": 5,
+      "duration_s": 13.515,
+      "success": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 8.879,
+      "status_counts": {
+        "200": 120
+      },
+      "latency_ms": {
+        "mean": 887.13,
+        "p50": 826.96,
+        "p90": 1299.96,
+        "p95": 1420.47,
+        "p99": 1588.47,
+        "max": 1988.17
+      },
+      "sample_errors": []
+    }
+  ]
+}

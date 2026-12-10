@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences
+POST,/v1/query,"CatchResponseError('HTTP 503: {""detail"":""server busy; retry shortly""}')",51

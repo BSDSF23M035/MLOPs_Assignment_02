@@ -1,0 +1,30 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Environment / secrets ----
+.env
+*.pem
+
+# ---- Local data / artifacts ----
+data/uploads/
+models/
+*.log
+# Keep raw load-test logs: they are part of the assignment evidence.
+!loadtest/results/*.log
+
+# Keep folder placeholders
+!eval/results/.gitkeep
+!loadtest/results/.gitkeep
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

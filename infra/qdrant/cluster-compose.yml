@@ -1,0 +1,63 @@
+# Optional three-node Qdrant cluster used to demonstrate replication.
+#
+#   docker compose -f docker-compose.yml -f infra/qdrant/cluster-compose.yml up -d
+#   python scripts/ingest.py --collection insurance_policies_cluster --force
+#
+# The override uses a separate collection so the single-node demo data is not
+# touched. Replication factor 2 is only valid when at least two Qdrant peers
+# are healthy; see docs/qdrant_scaling.md.
+services:
+  qdrant:
+    command: ["--uri", "http://qdrant:6335"]
+    environment:
+      QDRANT__CLUSTER__ENABLED: "true"
+      QDRANT__CLUSTER__P2P__PORT: "6335"
+      QDRANT__CLUSTER__CONSENSUS__TICK_PERIOD_MS: "100"
+
+  qdrant-2:
+    image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
+    command: ["--bootstrap", "http://qdrant:6335"]
+    environment:
+      QDRANT__CLUSTER__ENABLED: "true"
+      QDRANT__CLUSTER__P2P__PORT: "6335"
+      QDRANT__CLUSTER__CONSENSUS__TICK_PERIOD_MS: "100"
+    volumes:
+      - qdrant2_data:/qdrant/storage
+    networks: [ragnet]
+
+  qdrant-3:
+    image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
+    command: ["--bootstrap", "http://qdrant:6335"]
+    environment:
+      QDRANT__CLUSTER__ENABLED: "true"
+      QDRANT__CLUSTER__P2P__PORT: "6335"
+      QDRANT__CLUSTER__CONSENSUS__TICK_PERIOD_MS: "100"
+    volumes:
+      - qdrant3_data:/qdrant/storage
+    networks: [ragnet]
+
+  ingestion:
+    environment:
+      QDRANT_URLS: http://qdrant:6333,http://qdrant-2:6333,http://qdrant-3:6333
+      COLLECTION_NAME: insurance_policies_cluster
+      QDRANT_REPLICATION_FACTOR: "2"
+      QDRANT_SHARD_NUMBER: "2"
+
+  retrieval:
+    environment:
+      QDRANT_URLS: http://qdrant:6333,http://qdrant-2:6333,http://qdrant-3:6333
+      COLLECTION_NAME: insurance_policies_cluster
+
+  gateway:
+    environment:
+      COLLECTION_NAME: insurance_policies_cluster
+
+  generation:
+    environment:
+      COLLECTION_NAME: insurance_policies_cluster
+
+volumes:
+  qdrant2_data:
+  qdrant3_data:

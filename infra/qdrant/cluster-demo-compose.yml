@@ -1,0 +1,93 @@
+# Standalone three-node Qdrant cluster used by the replication demo.
+#
+#   docker compose -f infra/qdrant/cluster-demo-compose.yml up -d
+#   python scripts/qdrant_cluster_demo.py
+#   docker compose -f infra/qdrant/cluster-demo-compose.yml down -v
+#
+# It is deliberately independent of the main stack: different ports
+# (6343-6345) and volumes, so the live `insurance_policies` collection is never
+# touched. The demo creates `insurance_policies_cluster_demo` with 2 shards and
+# replication factor 2, then stops one peer to show reads survive.
+name: ragops-qdrant-demo
+
+services:
+  qdrant-demo-1:
+    image: qdrant/qdrant:v1.12.4
+    container_name: ragops-qdrant-demo-1
+    command: ["/qdrant/qdrant", "--uri", "http://qdrant-demo-1:6335"]
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+      QDRANT__LOG_LEVEL: "WARN"
+      QDRANT__CLUSTER__ENABLED: "true"
+      QDRANT__CLUSTER__P2P__PORT: "6335"
+      QDRANT__CLUSTER__CONSENSUS__TICK_PERIOD_MS: "100"
+    ports:
+      - "6343:6333"
+    volumes:
+      - qdrant_demo1_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks: [qdrant-demo]
+
+  qdrant-demo-2:
+    image: qdrant/qdrant:v1.12.4
+    container_name: ragops-qdrant-demo-2
+    command: ["/qdrant/qdrant", "--bootstrap", "http://qdrant-demo-1:6335"]
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+      QDRANT__LOG_LEVEL: "WARN"
+      QDRANT__CLUSTER__ENABLED: "true"
+      QDRANT__CLUSTER__P2P__PORT: "6335"
+      QDRANT__CLUSTER__CONSENSUS__TICK_PERIOD_MS: "100"
+    ports:
+      - "6344:6333"
+    volumes:
+      - qdrant_demo2_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    depends_on:
+      qdrant-demo-1:
+        condition: service_healthy
+    networks: [qdrant-demo]
+
+  qdrant-demo-3:
+    image: qdrant/qdrant:v1.12.4
+    container_name: ragops-qdrant-demo-3
+    command: ["/qdrant/qdrant", "--bootstrap", "http://qdrant-demo-1:6335"]
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+      QDRANT__LOG_LEVEL: "WARN"
+      QDRANT__CLUSTER__ENABLED: "true"
+      QDRANT__CLUSTER__P2P__PORT: "6335"
+      QDRANT__CLUSTER__CONSENSUS__TICK_PERIOD_MS: "100"
+    ports:
+      - "6345:6333"
+    volumes:
+      - qdrant_demo3_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    depends_on:
+      qdrant-demo-2:
+        condition: service_healthy
+    networks: [qdrant-demo]
+
+volumes:
+  qdrant_demo1_data:
+  qdrant_demo2_data:
+  qdrant_demo3_data:
+
+networks:
+  qdrant-demo:
+    name: ragops-qdrant-demo
